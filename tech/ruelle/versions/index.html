@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<link rel="icon" href="/favicon.ico?v=11" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=11" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La ruelle, versions du compositeur – Tech &amp; IA – Small Humans</title>
+<style>
+@font-face{font-family:Raleway;src:url(../../../cinema/Raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#05080F;color:#BABBCF;font:17px/1.55 Raleway,system-ui,sans-serif}
+#rue{position:fixed;inset:0;background:#05080F;overflow:hidden}
+#scene{position:absolute;left:50%;top:50%;width:min(100vw,calc(100vh * 640 / 305));aspect-ratio:640/305;transform:translate(-50%,-50%)}
+#decor{display:block;width:100%;height:100%;image-rendering:pixelated}
+#retour{position:fixed;left:16px;top:12px;z-index:5;border:1px solid rgba(242,245,255,.32);color:#BABBCF;font-size:.85rem;padding:6px 12px;text-decoration:none;background:rgba(5,8,15,.85)}
+#legende{position:fixed;right:16px;top:12px;z-index:5;max-width:min(60vw,520px);text-align:right;font-size:.85rem;color:#BABBCF;margin:0}
+#legende b{display:block;color:#F2F5FF;font-weight:600;letter-spacing:.06em}
+#lots{position:fixed;left:16px;bottom:12px;z-index:6;font:.85rem/1.2 system-ui,sans-serif;color:#BABBCF;width:min(420px,calc(100vw - 32px))}
+#lots .liste{max-height:70vh;overflow-y:auto;overscroll-behavior:contain}
+#lots .gr{margin:8px 0 2px;padding:0 4px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8d90a8}
+#lots button{display:block;width:100%;background:rgba(5,8,15,.85);border:1px solid rgba(242,245,255,.32);color:inherit;font:inherit;padding:6px 12px;margin-top:4px;cursor:pointer;text-align:left;min-height:32px}
+#lots button[aria-pressed=true]{color:#fff;border-color:#fff}
+#lots.min .liste{display:none}
+#lots .tg{width:auto;min-width:40px;text-align:center}
+@media (max-width:700px){#lots .liste{max-height:38vh}}
+#lumiere{position:fixed;right:16px;bottom:12px;z-index:6;background:rgba(5,8,15,.85);border:1px solid rgba(242,245,255,.32);color:#BABBCF;font:.85rem/1.2 system-ui,sans-serif;padding:6px 12px;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<div id="rue">
+ <div id="scene"><img id="decor" width="640" height="305" alt=""></div>
+</div>
+<a id="retour" href="../../">← Tech &amp; IA</a>
+<p id="legende" aria-live="polite"></p>
+<button id="lumiere" type="button"></button>
+<div id="lots" class="min"><div class="liste" id="liste"></div><button class="tg" id="tg" type="button" aria-label="Afficher ou masquer les versions">^</button></div>
+<script>
+/* Versions de la ruelle rendues par le compositeur de pixel, soirée du 9 au 10/12/2026 (la plus récente en haut). */
+const V = [
+ {g: '10 décembre, après minuit', id: '0021', h: '00:21', b: 'Maisons voisines', dernier: true},
+ {id: '0019', h: '00:19', b: 'Mur de façade'},
+ {id: '0018', h: '00:18', b: 'Forge'},
+ {id: '0017', h: '00:17', b: 'Kiosque'},
+ {id: '0015', h: '00:15', b: 'Sol du quai'},
+ {id: '0008', h: '00:08', b: 'Maisons voisines'},
+ {id: '0006', h: '00:06', b: 'Mur de façade'},
+ {g: '9 décembre, le soir', id: '2359', h: '23:59', b: 'Mât du signal'},
+ {id: '2352', h: '23:52', b: 'Quai d\u2019en face'},
+ {id: '2339', h: '23:39', b: 'Poste'},
+ {id: '2329', h: '23:29', b: 'Salle de classe'},
+ {id: '2310', h: '23:10', b: 'Kiosque'},
+ {id: '2227', h: '22:27', b: 'Signal'},
+ {id: '2204', h: '22:04', b: 'Toits'},
+ {id: '2051', h: '20:51', b: 'Fond'},
+ {id: '1923', h: '19:23', b: 'Fond, premiers essais'},
+ {g: 'Référence', id: 'v9', h: '', b: 'Ruelle v9, scène complète (le modèle à retrouver)', ref: true}
+];
+const $ = s => document.querySelector(s);
+let cur = V[0], lum = 'soir';
+const fichier = v => v.ref ? 'img/v9_reference.png' : 'img/' + v.id + '_' + lum + '.png';
+const nom = v => v.ref ? 'v9' : v.h + ' · ' + v.b;
+function montrer() {
+  $('#decor').src = fichier(cur);
+  $('#decor').alt = 'La ruelle, ' + (cur.ref ? 'version v9 de référence' : 'version de ' + cur.h + ', rendu ' + lum);
+  $('#legende').innerHTML = '<b>' + (cur.ref ? 'Référence v9' : cur.h + (cur.dernier ? ' · la dernière' : '')) + '</b>' + cur.b + (cur.ref ? '' : ' · rendu ' + lum);
+  $('#lumiere').textContent = cur.ref ? 'Lumière : soir (v9)' : 'Lumière : ' + lum + ' (changer)';
+  $('#lumiere').disabled = !!cur.ref;
+  document.querySelectorAll('#liste button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === cur.id));
+}
+const liste = $('#liste');
+V.forEach(v => {
+  if (v.g) { const t = document.createElement('div'); t.className = 'gr'; t.textContent = v.g; liste.append(t); }
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.id = v.id;
+  b.textContent = (v.ref ? 'Ruelle v9, scène complète' : v.h + ' · ' + v.b) + (v.dernier ? ' (dernière)' : '');
+  b.onclick = () => { cur = v; montrer(); }; liste.append(b);
+});
+$('#tg').onclick = () => { const m = $('#lots').classList.toggle('min'); $('#tg').textContent = m ? '^' : '\u2304'; };
+$('#lumiere').onclick = () => { lum = lum === 'soir' ? 'plat' : 'soir'; montrer(); };
+addEventListener('keydown', e => { const i = V.indexOf(cur);
+  if (e.key === 'ArrowDown' && i < V.length - 1) { cur = V[i + 1]; montrer(); }
+  if (e.key === 'ArrowUp' && i > 0) { cur = V[i - 1]; montrer(); } });
+V.filter(v => !v.ref).forEach(v => ['plat', 'soir'].forEach(l => { const im = new Image(); im.src = 'img/' + v.id + '_' + l + '.png'; }));
+montrer();
+</script>
+</body>
+</html>
