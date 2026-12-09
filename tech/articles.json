@@ -1,5 +1,15 @@
 [
   {
+    "titre": "La ruelle en pixel art, version par version",
+    "date": "2026-12-10",
+    "sujets": [
+      "IA",
+      "Projets"
+    ],
+    "resume": "Les rendus d'une soirée de reconstruction de la scène dans mon compositeur de pixel, avec Claude : chaque étape en plat et au soir, jusqu'à la v9 de référence.",
+    "lien": "ruelle/versions/"
+  },
+  {
     "titre": "Retirer en masse les réactions des anciens membres d'un Discord",
     "date": "2026-11-22",
     "sujets": [
