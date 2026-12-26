@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ruelle : croquis de l’aube, le pont à arche et le soleil derrière le sommet</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fbf7ee;font:500 15px/1.4 "Segoe UI",system-ui,sans-serif}
+#plan{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(100vw,calc((100vh - 60px)*2));display:grid}
+#plan>div{display:none} #plan>div.vu{display:block} #plan svg{display:block;width:100%;height:auto}
+.trace{display:none} .chemin .trace{display:inline}
+nav{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:#2b2a28;background:#fff;border:1px solid #8d8678;border-radius:6px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#1f63b0;border-color:#1f63b0;color:#fff}
+button:focus-visible{outline:2px solid #2b2a28;outline-offset:2px} nav i{width:14px}
+</style></head><body>
+<div id="plan"><div></div><div></div></div>
+<nav aria-label="Vues"><button data-v="1">Aube</button><button data-v="2">Vu du dessus</button><i></i><button id="ch" aria-pressed="false">Chemin caché</button><button id="pa" aria-pressed="false">Pause</button></nav>
+<script src="train.js"></script>
+<script>
+const H=['aube'],pl=document.getElementById('plan'),b=[...document.querySelectorAll('[data-v]')],q=new URLSearchParams(location.search);
+let n=1,T=null,couches=[],t=+(q.get('t')||0),av=0,pause=q.has('t')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function va(k){n=k;pl.className=(k?'':'tout')+(document.getElementById('ch').getAttribute('aria-pressed')==='true'?' chemin':'');[...pl.children].forEach((x,i)=>x.classList.toggle('vu',i===k-1));b.forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===k));dessine()}
+function dessine(){if(!T)return;couches.forEach((c,i)=>{const e=T.etat(t,H[i]);for(const k in c)c[k].innerHTML=e[k]})}
+function pas(m){const d=Math.min(.1,(m-av)/1000);av=m;if(!pause&&T&&n<2){t+=d;dessine()}requestAnimationFrame(pas)}
+b.forEach(x=>x.onclick=()=>va(+x.dataset.v));
+ch.onclick=()=>{ch.setAttribute('aria-pressed',ch.getAttribute('aria-pressed')!=='true');va(n)};
+pa.onclick=()=>{pause=!pause;pa.setAttribute('aria-pressed',pause)};pa.setAttribute('aria-pressed',pause);
+Promise.all(['arche_aube.svg','arche_plan.svg','geo.json'].map(u=>fetch(u).then(r=>r.text()))).then(r=>{
+  T=fabriqueTrain(JSON.parse(r[2]));if(pause&&!q.has('t'))t=15;
+  r.slice(0,2).forEach((s,i)=>{pl.children[i].innerHTML=i<1?s.replace(/<!--(N|R|NF|RF)-->/g,'<g data-c="$1"></g>'):s;
+    if(i<1){const c={};pl.children[i].querySelectorAll('[data-c]').forEach(g=>c[g.dataset.c]=g);couches.push(c)}});
+  va(q.has('v')?+q.get('v'):1);requestAnimationFrame(m=>{av=m;pas(m)})});
+</script></body></html>
