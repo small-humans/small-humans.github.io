@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ruelle : croquis de la composition</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fbf7ee;font:500 15px/1.4 "Segoe UI",system-ui,sans-serif}
+#plan{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(100vw,calc((100vh - 64px)*860/478));aspect-ratio:860/478}
+#plan img{position:absolute;display:block}
+#trait{left:0;top:0;width:100%;height:100%}
+#scene{left:12.791%;top:13.598%;width:74.419%;height:63.808%;image-rendering:pixelated;opacity:0}
+.scene #scene{opacity:1} .scene #trait{opacity:0}
+.deux #scene{opacity:.5} .deux #trait{mix-blend-mode:multiply}
+nav{position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:#2b2a28;background:#fff;border:1px solid #8d8678;border-radius:6px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#d2321f;border-color:#d2321f;color:#fff}
+button:focus-visible{outline:2px solid #2b2a28;outline-offset:2px}
+</style></head><body>
+<div id="plan"><img id="scene" src="../composition/avant_jour.png" alt="La scène actuelle, de jour"><img id="trait" src="croquis.svg" alt="Croquis au trait : en noir ce qui reste, en rouge ce qui change"></div>
+<nav aria-label="Vues"><button data-v="" aria-pressed="true">Croquis</button><button data-v="scene" aria-pressed="false">Scène actuelle</button><button data-v="deux" aria-pressed="false">Croquis posé sur la scène</button></nav>
+<script>
+const b=[...document.querySelectorAll('button')]
+b.forEach(x=>x.onclick=()=>{document.getElementById('plan').className=x.dataset.v;b.forEach(y=>y.setAttribute('aria-pressed',y===x))})
+</script></body></html>
