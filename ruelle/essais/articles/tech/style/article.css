@@ -1,0 +1,333 @@
+/* ============================================================================
+   ARTICLE : la feuille commune à tous les articles de Tech & IA
+   « On est entré dans la boutique »
+
+   POSER CETTE FEUILLE SUR UN ARTICLE (sans IA, deux gestes) :
+   1. enlever tout le bloc <style> … </style> (ou, pour les pages « cheminement », la ligne qui
+      appelle cheminement.css) et mettre à la place :
+        <link rel="stylesheet" href="../style/article.css">
+        <script src="../style/article.js"></script>
+      ( ../../style/ si l'article est rangé un dossier plus bas )
+   2. dire la boutique, sur la balise <html> :
+        <html lang="fr" data-lieu="tutos">     tutos, veille, chantiers ou methode
+   Le texte et les balises de l'article ne changent pas.
+
+   CHANGER UNE COULEUR : partie 1. CHANGER LA TAILLE DU TEXTE : partie 3, --corps.
+   ============================================================================ */
+
+@font-face { font-family: Raleway; src: url(polices/Raleway.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(polices/Literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(polices/Literata-italique.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(polices/JetBrainsMono.woff2) format("woff2"); font-display: swap; }
+
+/* ---- 1. LES QUATRE HEURES -----------------------------------------------------
+   Couleurs parties de points mesurés dans les images de la ruelle (tableau dans LISEZMOI.md).
+   Aube et jour : un papier. Soir et nuit : un panneau sombre, qui n'éblouit pas.
+   page : le panneau ; creux : le code ; teinte : les encadrés ; ciel1 à 3 : la fin de page, du haut vers l'horizon. */
+:root, :root[data-heure="soir"] {
+  color-scheme: dark;
+  --mur: url(scene/mur_soir.png); --mur-uni: #302832; --lampe: url(scene/lampe_soir.webp); --pied: url(scene/pied_soir.webp);
+  --page: #261D29; --arete: #4A3A4D; --creux: #1C151F; --teinte: #33283A; --trait: #55455A;
+  --texte: #EADFD3; --titre: #FFEBC8; --doux: #CBBABC; --lien: #F6C27E;
+  --oui: #A9CF8E; --non: #F2A08C; --attente: #F0C46C; --autre: #CDB0E4;
+  --ciel1: #6D4D73; --ciel2: #C67982; --ciel3: #FFCB85;
+}
+:root[data-heure="aube"] {
+  color-scheme: light;
+  --mur: url(scene/mur_aube.png); --mur-uni: #2E2F3B; --lampe: url(scene/lampe_aube.webp); --pied: url(scene/pied_aube.webp);
+  --page: #F4E8E3; --arete: #FFF8F2; --creux: #EADBD7; --teinte: #EADFE1; --trait: #CDB9B8;
+  --texte: #2F2D3A; --titre: #33344A; --doux: #443F4E; --lien: #7B3F4E;
+  --oui: #295537; --non: #8A2D1E; --attente: #684600; --autre: #593F7F;
+  --ciel1: #A598B2; --ciel2: #E2B5B2; --ciel3: #FFDDCD;
+}
+:root[data-heure="jour"] {
+  color-scheme: light;
+  --mur: url(scene/mur_jour.png); --mur-uni: #2E322E; --lampe: url(scene/lampe_jour.webp); --pied: url(scene/pied_jour.webp);
+  --page: #F3F0DF; --arete: #FFFDF0; --creux: #E7E4CF; --teinte: #E7E9D5; --trait: #C6C5A8;
+  --texte: #26302A; --titre: #173626; --doux: #404939; --lien: #20623F;
+  --oui: #1D5A3A; --non: #8F2F1D; --attente: #694A00; --autre: #554583;
+  --ciel1: #A1C8D4; --ciel2: #BAD3D0; --ciel3: #EDEFDA;
+}
+:root[data-heure="nuit"] {
+  color-scheme: dark;
+  --mur: url(scene/mur_nuit.png); --mur-uni: #10151E; --lampe: url(scene/lampe_nuit.webp); --pied: url(scene/pied_nuit.webp);
+  --page: #172130; --arete: #2C3C54; --creux: #0F1722; --teinte: #213049; --trait: #3A4C66;
+  --texte: #DCE0E4; --titre: #F7E8CB; --doux: #B6C1CF; --lien: #F5C882;
+  --oui: #93D0A6; --non: #F2A08C; --attente: #EFC673; --autre: #BDB2EE;
+  --ciel1: #143152; --ciel2: #2B5072; --ciel3: #4E708B;
+}
+
+/* ---- 1 bis. LE BOUTON CLAIR / OBSCUR ---------------------------------------------
+   Quand le lecteur demande l'autre ton : la page seule change. L'image du haut, le mur et la fin de page restent à l'heure de la ruelle. */
+:root[data-heure="aube"][data-ton="obscur"] {
+  color-scheme: dark;
+  --page: #20222E; --arete: #3E4050; --creux: #171922; --teinte: #2C2E3D; --trait: #4A4D61;
+  --texte: #E4DEE0; --titre: #FBE6DC; --doux: #BEBBC8; --lien: #F0B5AC;
+  --oui: #A0CFA0; --non: #F2A08C; --attente: #EFC673; --autre: #C3B4EC;
+}
+:root[data-heure="jour"][data-ton="obscur"] {
+  color-scheme: dark;
+  --page: #1A241E; --arete: #33443A; --creux: #121A15; --teinte: #24322A; --trait: #3F5247;
+  --texte: #DFE4DA; --titre: #F0EDD2; --doux: #B6C2B4; --lien: #9FD6A6;
+  --oui: #A3D590; --non: #F2A08C; --attente: #EFC673; --autre: #C3B4EC;
+}
+:root[data-heure="soir"][data-ton="clair"] {
+  color-scheme: light;
+  --page: #F8E9D8; --arete: #FFF6E6; --creux: #EEDCC8; --teinte: #EFDDD3; --trait: #D2B7A2;
+  --texte: #35283A; --titre: #432C4A; --doux: #4A3D4A; --lien: #7E3F1E;
+  --oui: #295537; --non: #8A2D1E; --attente: #684600; --autre: #593F7F;
+}
+:root[data-heure="nuit"][data-ton="clair"] {
+  color-scheme: light;
+  --page: #E6EBF1; --arete: #F6F9FC; --creux: #D8DFE8; --teinte: #D9E1EC; --trait: #B3C0CF;
+  --texte: #1F2A39; --titre: #1B3350; --doux: #36455A; --lien: #1F4F82;
+  --oui: #1D5138; --non: #8A2D1E; --attente: #5E4300; --autre: #4E3F86;
+}
+
+/* ---- 2. LES QUATRE BOUTIQUES -----------------------------------------------------
+   --cx : le milieu de la boutique dans l'image (0 à 640) ; --c : sa couleur ; --rangs : hauteur montrée (100 au plus) */
+:root, :root[data-lieu="chantiers"] { --cx: 446; --c: #D9663A; --scene: url(scene/chantiers_soir.webp); }
+:root[data-lieu="tutos"]   { --cx: 68;  --c: #E9B861; --scene: url(scene/tutos_soir.webp); }
+:root[data-lieu="veille"]  { --cx: 292; --c: #6FD6B8; --scene: url(scene/veille_soir.webp); }
+:root[data-lieu="methode"] { --cx: 557; --c: #6FA8FF; --scene: url(scene/methode_soir.webp); --rangs: 76; }
+:root[data-heure="aube"] { --scene: url(scene/chantiers_aube.webp); } :root[data-heure="jour"] { --scene: url(scene/chantiers_jour.webp); } :root[data-heure="nuit"] { --scene: url(scene/chantiers_nuit.webp); }
+:root[data-heure="aube"][data-lieu="tutos"] { --scene: url(scene/tutos_aube.webp); } :root[data-heure="jour"][data-lieu="tutos"] { --scene: url(scene/tutos_jour.webp); } :root[data-heure="nuit"][data-lieu="tutos"] { --scene: url(scene/tutos_nuit.webp); }
+:root[data-heure="aube"][data-lieu="veille"] { --scene: url(scene/veille_aube.webp); } :root[data-heure="jour"][data-lieu="veille"] { --scene: url(scene/veille_jour.webp); } :root[data-heure="nuit"][data-lieu="veille"] { --scene: url(scene/veille_nuit.webp); }
+:root[data-heure="aube"][data-lieu="methode"] { --scene: url(scene/methode_aube.webp); } :root[data-heure="jour"][data-lieu="methode"] { --scene: url(scene/methode_jour.webp); } :root[data-heure="nuit"][data-lieu="methode"] { --scene: url(scene/methode_nuit.webp); }
+
+/* ---- 3. LES MESURES ------------------------------------------------------------- */
+:root {
+  --corps: 19px;                    /* la taille du texte */
+  --ligne: 620px;                   /* sa largeur : 60 à 75 signes */
+  --panneau: 1240px;                /* le panneau : la marge des titres (216), puis le texte, le code et les tableaux (912) */
+  --bord: 56px;                     /* du bord du panneau à ce qu'il porte */
+  --saut: 76px;                     /* l'air avant une partie */
+  --px: 3px;                        /* un pixel du dessin = 3 pixels d'écran, comme dans la ruelle ; toujours un nombre entier */
+  --bandeau: calc(var(--rangs, 90) * var(--px));
+  --cote: clamp(20px, 7.2vw, 138px);
+  --sans: Raleway, "JetBrains Mono", "Segoe UI", system-ui, sans-serif;
+  --serif: Literata, "JetBrains Mono", Georgia, serif;
+  --mono: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+@media (max-height: 880px) { :root { --rangs: 76 !important; } }                      /* portable : le bandeau garde moins d'un tiers de l'écran */
+@media (min-width: 1921px) { :root { --px: 4px; } }
+@media (min-width: 2561px) { :root { --px: 6px; } }
+@media (min-width: 2561px) and (max-height: 1700px) { :root { --rangs: 72 !important; } }
+
+/* ---- 4. LE LIEU : le bandeau, le mur, la lanterne, la fin de page ------------------ */
+*, *::before, *::after { box-sizing: border-box; font-variant-numeric: lining-nums !important; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; image-rendering: pixelated; scrollbar-color: var(--trait) var(--mur-uni);
+  background:                       /* le mur ne se voit que sous le bandeau ; plus bas, sa couleur seule */
+    linear-gradient(color-mix(in srgb, var(--mur-uni) 20%, transparent), var(--mur-uni)) 0 var(--bandeau) / 100% calc(144 * var(--px)) no-repeat,
+    var(--mur) 50% var(--bandeau) / calc(192 * var(--px)) auto repeat-x,
+    var(--mur-uni);
+}
+body {
+  margin: 0; position: relative; z-index: 0; min-height: 100vh; padding-top: calc(var(--bandeau) - 2 * var(--px)); display: flex; flex-direction: column;
+  color: var(--texte); font: 400 var(--corps)/1.68 var(--serif); overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+body::before {                      /* le bandeau : la boutique de l'article, à l'heure choisie */
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--bandeau);
+  background: var(--scene) clamp(100vw - 640 * var(--px), 50vw - var(--cx) * var(--px), 0px) 100% / calc(640 * var(--px)) auto no-repeat, var(--mur-uni);
+  box-shadow: 0 var(--px) 0 rgb(0 0 0 / .28);
+}
+body::after {                       /* la fin : le ciel de l'heure se couche derrière la rambarde de l'étage, avec l'homme et le chat */
+  content: ""; flex: none; margin-top: auto; height: calc(136 * var(--px));
+  background:
+    var(--pied) calc(50vw - 340 * var(--px)) 100% / calc(640 * var(--px)) auto repeat-x,
+    linear-gradient(in oklab, var(--mur-uni), color-mix(in oklab, var(--mur-uni), var(--ciel1) 8%) 12%, color-mix(in oklab, var(--mur-uni), var(--ciel1) 30%) 26%, color-mix(in oklab, var(--mur-uni), var(--ciel1) 68%) 40%, var(--ciel1) 54%, var(--ciel2) 76%, var(--ciel3) 95%);
+}
+@media (min-width: 1620px) {        /* la lanterne rouge de la gare, une seule fois, à la hauteur du titre */
+  html { background:
+    var(--lampe) calc(50% + var(--panneau) / 2 + 170px) calc(var(--bandeau) + 26 * var(--px)) / calc(97 * var(--px)) auto no-repeat,
+    linear-gradient(color-mix(in srgb, var(--mur-uni) 20%, transparent), var(--mur-uni)) 0 var(--bandeau) / 100% calc(144 * var(--px)) no-repeat,
+    var(--mur) 50% var(--bandeau) / calc(192 * var(--px)) auto repeat-x, var(--mur-uni); }
+}
+
+/* le retour et le bouton clair / obscur, posés en haut du bandeau */
+main > p:first-child, .haut > p:first-child { position: absolute; left: var(--cote); top: 24px; margin: 0; width: auto; max-width: none; color: #E4E6EF; }
+main > p:first-child, .haut > p:first-child { font: 500 17px/44px var(--sans); text-shadow: 0 1px 2px rgb(0 0 0 / .75); }
+main > p:first-child a, .haut > p:first-child a { display: inline-block; color: #F2F5FF; text-decoration: none; }
+main > p:first-child a:hover, .haut > p:first-child a:hover { text-decoration: underline; text-underline-offset: 6px; }
+main > p:first-child::before, .haut > p:first-child::before, #ton::before { content: ""; position: absolute; z-index: -1; inset: -7px -16px; background: rgb(6 7 11 / .72); filter: blur(11px); }       /* un peu d'ombre, juste derrière les mots */
+#ton { position: absolute; z-index: 4; right: var(--cote); top: 24px; height: 44px; padding: 0; display: flex; align-items: center; gap: 9px; color: #F2F5FF; background: none; border: 0; cursor: pointer; }
+#ton svg { width: 21px; height: 21px; fill: currentColor; opacity: .5; shape-rendering: crispEdges; } #ton[aria-checked="false"] svg:first-child, #ton[aria-checked="true"] svg:last-child, #ton:hover svg { opacity: 1; }
+#ton i { position: relative; width: 36px; height: 21px; border: 3px solid currentColor; } #ton i::before { content: ""; position: absolute; left: 3px; top: 3px; width: 9px; height: 9px; background: var(--c); transition: left .15s steps(4); } #ton[aria-checked="true"] i::before { left: 18px; }
+@media (min-width: 1500px) { #ton { position: fixed; right: calc((50vw - var(--panneau) / 2 - 96px) / 2 - 4px); } }      /* assez de mur à droite de la page : il reste sous la main pendant la lecture */
+main > p:first-child a:focus-visible, .haut > p:first-child a:focus-visible, #ton:focus-visible { outline-color: #F2F5FF; }
+
+/* ---- 5. LE PANNEAU ----------------------------------------------------------------- */
+main, .haut, .mise { width: min(100% - 48px, var(--panneau)); margin: 0 auto; padding: 60px var(--bord) 92px; background: var(--page); image-rendering: auto; }
+main, .haut { box-shadow: inset 0 var(--px) 0 var(--arete); }
+main, .mise { margin-bottom: 40px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+main > * { margin: 20px auto 0; width: 100%; max-width: var(--ligne); min-width: 0; }            /* tout est à la largeur de lecture… */
+main > :is(pre, .tw, table, figure, img, video, .cote, .grid, .gk) { max-width: 100%; }          /* …sauf ce qui a besoin de place */
+
+/* ---- 6. LE TEXTE ---------------------------------------------------------------------- */
+:where(h1, h2, h3, h4, p, ul, ol, dl, blockquote, pre, figure) { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--sans); color: var(--titre); text-wrap: balance; }
+h1 { font-weight: 400; font-size: 42px; line-height: 1.17; letter-spacing: -.012em; }
+h2 { position: relative; font-weight: 600; font-size: 23px; line-height: 32px; letter-spacing: -.004em; }
+h2::before { content: ""; position: absolute; left: calc(-7 * var(--px)); top: 12px; width: calc(3 * var(--px)); height: calc(3 * var(--px)); background: var(--c); }     /* le pixel allumé de la liste, à la couleur de la boutique */
+h3 { font-weight: 600; font-size: 20px !important; line-height: 1.4; }
+main > h1 { margin-top: 0; max-width: 800px; } main > .date { margin-top: 14px; max-width: 800px; }
+main > h2 { margin-top: var(--saut); } main > h3 { margin: 40px auto 0 !important; } main > h3 + * { margin-top: 10px; }
+main > .date + * { margin-top: 40px; } main > .date + h2 { margin-top: 56px; } main > h1 + :not(.date) { margin-top: 28px; }
+p { text-wrap: pretty; } p + p { margin-top: 20px; }
+.date, .meta { font: 500 16px/1.5 var(--sans); color: var(--doux); }
+.lead, .haut .intro { font-size: 21px; line-height: 1.58; color: var(--titre); }
+b, strong { font-weight: 650; }
+a { color: var(--lien); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lien); outline-offset: 3px; }
+::selection { background: var(--lien); color: var(--page); }
+ul, ol { padding-left: 1.45em; }
+li { margin: .5em 0; padding-left: .2em; } li:first-child { margin-top: 0; } li:last-child { margin-bottom: 0; }
+li::marker { color: var(--doux); font: 600 .92em var(--sans); }
+ul > li::marker { content: "▪  "; color: var(--lien); font-size: .8em; }
+hr { border: 0; height: 1px; background: var(--trait); } main > hr { margin-top: 56px; }
+blockquote { padding-left: 1.45em; font-style: italic; color: var(--titre); }
+main > blockquote { margin-top: 32px; }
+
+/* légendes et notes */
+.k, .cap, .lire, .aide, figcaption { font-size: 16.5px; line-height: 1.6; color: var(--doux); }
+
+/* encadré, repli */
+.warn, details { background: var(--teinte); }
+.warn { padding: 18px 24px; } main > .warn, main > details { margin-top: 30px; width: calc(100% + 48px); max-width: calc(var(--ligne) + 48px); margin-inline: max(-24px, (100% - var(--ligne)) / 2 - 24px); }
+main > .warn + *, main > details + * { margin-top: 30px; } main > details + details, main > details:has(+ details) + details { margin-top: var(--px); }
+details { padding: 3px 24px; }
+summary { min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer; font: 600 17px/1.4 var(--sans); color: var(--lien); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+details[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
+details > :last-child:not(summary) { margin-bottom: 18px; } details > * + *:not(summary) { margin-top: 6px; }
+
+/* ---- 7. CODE ------------------------------------------------------------------------------ */
+code { font: .84em/1.5 var(--mono); background: var(--creux); padding: .12em .38em; overflow-wrap: anywhere; font-variant-ligatures: none; }
+pre { padding: 20px 24px; background: var(--creux); overflow-x: auto; font: 14px/1.65 var(--mono); tab-size: 4; font-variant-ligatures: none; scrollbar-width: thin; scrollbar-color: var(--trait) transparent; }
+pre code { font: inherit; background: none; padding: 0; }
+pre.w { white-space: pre-wrap; overflow-wrap: anywhere; }
+main > pre { margin-top: 26px; width: fit-content; min-width: min(100%, var(--ligne) + 48px); margin-inline: auto; } main > pre + * { margin-top: 26px; }
+details pre { margin-inline: -24px; }
+
+/* ---- 8. TABLEAUX ---------------------------------------------------------------------------- */
+.tw { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--trait) transparent; }
+main > :is(.tw, table) { margin-top: 30px; width: fit-content; min-width: min(100%, var(--ligne)); } main > :is(.tw, table) + * { margin-top: 30px; }
+table { border-collapse: collapse; width: 100%; font: 500 16px/1.5 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 11px 26px 11px 0; border-bottom: 1px solid var(--trait); }
+th:last-child, td:last-child { padding-right: 0; }
+th { font-weight: 600; font-size: 15.5px; color: var(--doux); border-bottom-color: var(--doux); padding-top: 0; }
+td:first-child { font-weight: 650; color: var(--titre); } tr:last-child > td { border-bottom: 0; }
+.av, .ko { color: var(--non); } .ap, .ok { color: var(--oui); } .wait { color: var(--attente); } .new { color: var(--autre); }
+
+/* ---- 9. IMAGES ET SCHÉMAS ---------------------------------------------------------------------- */
+img, video { display: block; max-width: 100%; height: auto; }
+main > :is(figure, img, video, .cote) { margin-top: 34px; } main > :is(figure, img, video, .cote) + * { margin-top: 34px; }
+figure img { width: 100%; } figure img + img { margin-top: 6px; } figcaption { margin-top: 12px; max-width: var(--ligne); }
+.cote { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; }               /* plusieurs <figure> côte à côte */
+svg { display: block; width: 100%; height: auto; }
+main > svg { max-width: 520px; margin-top: 34px; } main > svg + * { margin-top: 24px; } main > :is(.glisse, svg[viewBox^="0 0 9"]) { max-width: 100%; } main > .glisse { margin-top: 34px; overflow-x: auto; } main > .glisse + * { margin-top: 24px; }
+svg text { fill: var(--texte); font: 500 12px var(--sans); } svg [font-weight="700"] { font-weight: 650; fill: var(--titre); }
+svg .m, svg .tx.s { fill: var(--doux); font-size: 11.2px; } svg .tx.s { letter-spacing: -.012em; } svg .tx.b { font-weight: 650; fill: var(--titre); } svg .tx.m { font: 10.6px var(--mono); }
+.bx, .ck { fill: var(--teinte); stroke: var(--trait); } svg rect { rx: 0; ry: 0; }                    /* angles droits, comme dans la scène */
+.bx.good { stroke: var(--oui); } .bx.bad { stroke: var(--non); } .bx.amb { stroke: var(--attente); }
+.ar, .ah, .ct, .cx { fill: none; stroke: var(--lien); stroke-width: 1.5; } .ck { stroke: var(--lien); stroke-width: 1.5; }
+.ct, .cx { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .cx { stroke: var(--non); }
+/* les couleurs écrites à la main dans les schémas suivent aussi l'heure */
+svg [fill="#0b1020"] { fill: var(--teinte); } svg [stroke="#2a3560"] { stroke: var(--trait); } svg [fill="#6FA8FF"] { fill: var(--lien); } svg [stroke="#6FA8FF"] { stroke: var(--lien); }
+svg [stroke="#9aa3c7"] { stroke: var(--doux); } svg [fill="#9aa3c7"] { fill: var(--doux); }
+svg [stroke="#7fd6a0"], svg [style*="stroke:#7fd6a0"], svg [style*="stroke:#4ade80"] { stroke: var(--oui) !important; } svg [fill="#7fd6a0"] { fill: var(--oui); }
+svg [stroke="#ff8a7a"], svg [style*="stroke:#f87171"] { stroke: var(--non) !important; } svg [fill="#ff8a7a"], svg [style*="fill:#f87171"] { fill: var(--non) !important; }
+svg [stroke="#c59bff"], svg [style*="stroke:#c59bff"] { stroke: var(--autre) !important; } svg [fill="#c59bff"] { fill: var(--autre); }
+svg [stroke="#f2c46d"] { stroke: var(--attente); } svg [style*="stroke:#6FA8FF"] { stroke: var(--lien) !important; }
+
+/* ---- 10. PIÈCES PARTICULIÈRES --------------------------------------------------------------------- */
+/* chiffres clés */
+.chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; } main > .chiffres { margin-top: 36px; }
+.chiffres div { font: 500 16px/1.45 var(--sans); color: var(--doux); } .chiffres b { display: block; font: 400 36px/1.2 var(--sans); letter-spacing: -.01em; color: var(--titre); }
+/* statuts */
+.st, .tag, .badge { font: 600 15px/1.5 var(--sans); white-space: nowrap; } .tag { margin-right: 1.1em; }
+.st.c { color: var(--oui); } .st.p { color: var(--attente); }
+/* blocs et grilles */
+.card > * + * { margin-top: 10px; } .card h3 { margin: 0 !important; } main > .card { margin-top: 28px; } main > .card:has(.pit) { max-width: 100%; }
+.grid, .pit { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 36px; font-size: 17px; line-height: 1.6; }
+.grid .card + .card { margin-top: 0; } .pit b { display: block; font: 400 32px/1.2 var(--sans); color: var(--non); }
+/* consigne et réponse */
+dt { font: 600 15.5px/1.5 var(--sans); color: var(--doux); } dd { margin: 0 0 16px; max-width: var(--ligne); } dd.p, p.p { font-style: italic; }
+
+/* ---- 11. LES PAGES « CHEMINEMENT » (animations 3D) : leur contenu et leur script ne changent pas -------- */
+.haut { padding-bottom: 0; } .mise { padding-top: 56px; }
+.mise main { display: block; width: auto; margin: 0; padding: 0; background: none; box-shadow: none; } .mise main > * { max-width: none; margin: 20px 0 0; } .mise main > :first-child { margin-top: 0; }
+.mise main > h2 { margin-top: var(--saut); } .mise main > :is(p, ul) { max-width: var(--ligne); }
+.haut h1 { max-width: 900px; } .haut .date { margin-top: 14px; } .haut .intro { margin-top: 28px; max-width: 760px; } .haut .intro.aide { margin-top: 18px; max-width: var(--ligne); font-size: 16.5px; line-height: 1.6; color: var(--doux); }
+.sujets { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 22px; font: 600 16.5px/44px var(--sans); }
+.sujets a.cur { color: var(--titre); text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.lg { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 16px; font: 500 16px/1.5 var(--sans); color: var(--doux); }
+.pt { display: inline-block; width: 9px; height: 9px; margin-right: 9px; background: var(--k); }
+.garde { --k: var(--oui); } .abandonne { --k: var(--non); } .en_attente { --k: var(--attente); }
+aside h2 { margin-bottom: 20px; } aside svg { max-width: calc((var(--wside, 260px) - 22px) * 1.2); }
+.nd { cursor: pointer; } .nd rect { fill: var(--page); stroke: var(--k); stroke-width: 1.2; } .nd.par rect { stroke-dasharray: 5 3; } .nd:hover rect, .nd.sel rect { fill: var(--teinte); stroke-width: 2.2; }
+.nd text { font-size: 11.4px; font-weight: 600; fill: var(--titre); } .nd text.d { font-size: 11px; font-weight: 500; fill: var(--doux); } .lien { fill: none; stroke: var(--trait); stroke-width: 1.5; }
+.fiche { scroll-margin-top: 24px; } .fiche + .fiche, .fiche + .fourche, .fourche + .fiche { margin-top: 84px; }
+.fiche h3, .fourche > h3 { font-size: 26px !important; font-weight: 500; line-height: 1.3; } .badge { margin-left: .8em; color: var(--k); letter-spacing: 0; }
+.fiche .meta { margin: 4px 0 20px; } .cap img { width: 100%; margin-bottom: 12px; } .vue { cursor: pointer; }
+.nc { padding: 40px 24px; background: var(--creux); font-size: 16.5px; color: var(--doux); }
+.btns { display: flex; flex-wrap: wrap; gap: 0 26px; } .btns button { min-height: 44px; padding: 0; font: 600 16px/1.4 var(--sans); color: var(--lien); background: none; border: 0; cursor: pointer; } .btns button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.fiche dl { margin-top: 20px; } .fiche details { margin-top: 3px; } .fiche details :is(ul, p) { max-width: var(--ligne); font-size: 17px; }
+.gk { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 40px; margin-top: 26px; font-size: 17px; line-height: 1.6; } .gk b { display: block; font: 600 15.5px/1.6 var(--sans); } .gk .g b { color: var(--oui); } .gk .a b { color: var(--non); }
+.fourche > .aide { margin-top: 8px; max-width: var(--ligne); } .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 56px 32px; margin-top: 28px; }
+.colonne h3 { font-size: 20px !important; font-weight: 600; } .fiche.colonne { margin-top: 0; padding-top: 14px; border-top: 2px solid var(--k); } .colonne dd { font-size: 17px; line-height: 1.6; } .colonne details { padding-inline: 14px; }
+#visio { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; padding: 8px 24px 16px; background: var(--page); } #visio.on { display: flex; }
+#vbar { display: flex; flex-wrap: wrap; gap: 0 26px; align-items: center; font: 600 16px/44px var(--sans); } #vbar .tit { flex: 1 1 14rem; color: var(--titre); } #vbar a { text-decoration: none; }
+#vbar button { min-height: 44px; padding: 0; margin-right: 18px; font: inherit; color: var(--lien); background: none; border: 0; cursor: pointer; } #vbar button.on { color: var(--titre); box-shadow: inset 0 -2px var(--c); }
+#vframe { flex: 1; width: 100%; border: 0; background: #000; } #vnote { padding-top: 8px; font-size: 16px; color: var(--doux); }
+
+/* ---- 12. « LA RUELLE, VERSION PAR VERSION » : une visionneuse en plein écran, pas un article ; elle prend les couleurs et les lettres -------- */
+body:has(> #rue) { padding: 0; font-family: var(--sans); } body:has(> #rue)::before, body:has(> #rue)::after { display: none; }
+#rue { position: fixed; inset: 0; background: var(--mur-uni); } #scene { position: absolute; inset: 0; margin: auto; width: min(100vw, 100vh * 640 / 305); aspect-ratio: 640 / 305; } #decor { width: 100%; height: 100%; image-rendering: pixelated; }
+#retour, #legende, #lots, #lumiere { position: fixed; z-index: 5; font: 500 16px/1.4 var(--sans); } #retour, #lumiere, #lots button { color: var(--titre); background: var(--page); border: 0; padding: 0 16px; min-height: 44px; }
+#retour { left: 16px; top: 16px; display: flex; align-items: center; text-decoration: none; } #legende { right: 16px; top: 16px; max-width: min(56vw, 520px); padding: 8px 16px; text-align: right; background: var(--page); color: var(--texte); } #legende b { display: block; color: var(--titre); }
+#lumiere { right: 16px; bottom: 16px; cursor: pointer; } #lots { left: 16px; bottom: 16px; width: min(400px, 100vw - 32px); } #lots .liste { max-height: 66vh; overflow-y: auto; background: var(--page); margin-bottom: 3px; padding: 8px 0; } #lots.min .liste { display: none; }
+#lots .gr { padding: 12px 16px 4px; font-size: 15px; font-weight: 600; color: var(--doux); } #lots button { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; } #lots button[aria-pressed="true"] { box-shadow: inset 6px 0 var(--c); font-weight: 650; } #lots .tg { width: 44px; padding: 0; text-align: center; }
+body:has(> #rue) #ton { display: none; }
+
+/* ---- 13. GRAND ÉCRAN : les titres de partie passent dans la marge, sur la première ligne du texte -------------- */
+@media (min-width: 1304px) {
+  main { grid-template-columns: 216px minmax(0, 1fr); } main > * { grid-column: 2; margin-inline: 0; }
+  main > h2 { grid-column: 1; grid-row: span 2; padding-right: 16px; } main > h2, main > h2 + * { margin-top: var(--saut) !important; }
+  main > .date + h2, main > .date + h2 + * { margin-top: 60px !important; }
+  main > h3 { margin-inline: 0 !important; } main > pre { margin-inline: -24px 0; max-width: calc(100% + 24px + var(--bord)) !important; } main > :is(.warn, details) { margin-inline: -24px; }
+  main > svg { margin-left: 50px; } main > h2 + :is(.tw, table) { margin-top: calc(var(--saut) + 5px) !important; }
+  main > :is(.glisse, svg[viewBox^="0 0 9"]) { grid-column: 1 / -1; margin-left: 0; } main > h2:has(+ :is(.glisse, svg[viewBox^="0 0 9"])) { grid-column: 1 / -1; grid-row: auto; } main > h2 + :is(.glisse, svg[viewBox^="0 0 9"]) { margin-top: 28px !important; }
+  .mise main { display: block; } .mise main > * { margin-inline: 0; } .mise main > h2 { padding: 0; } .mise main > h2 + * { margin-top: 16px !important; }
+  .haut > * { margin-left: 216px !important; } .haut > p:first-child { margin-left: 0 !important; }
+  .mise:not(:has(.fourche)) { display: grid; grid-template-columns: 216px minmax(0, 1fr); align-items: start; } .mise:not(:has(.fourche)) aside { position: sticky; top: 28px; padding-right: 26px; }
+  .mise:has(.fourche) aside { margin-bottom: 72px; } .mise:has(.fourche) aside svg { max-width: 100%; } .mise:has(.fourche) main { margin-left: 216px; } .mise:has(.fourche) .fourche { margin-left: -216px; } .fiche:not(.colonne) dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); } .fiche:not(.colonne) dt { padding-top: 4px; }
+}
+@media (max-width: 1303px) { :root { --panneau: 920px; } .mise aside { margin-bottom: 64px; } h2 { font-size: 26px; } main > h2 + * { margin-top: 14px !important; } main > h2 { margin-top: 68px; } }
+
+@media (min-width: 701px) and (max-width: 1303px) {      /* un seul axe, à gauche ; le code et les tableaux prennent la place qui reste à droite */
+  main, .haut, .mise { padding-left: clamp(46px, 100vw - 760px, 100px); padding-right: 40px; } main > *, main > h3 { margin-inline: 0 !important; } main > :is(.warn, details, pre) { margin-inline: -24px !important; } main > pre { max-width: calc(100% + 48px) !important; }
+}
+
+/* ---- 14. TÉLÉPHONE ------------------------------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  :root { --corps: 18px; --bord: 20px; --saut: 56px; --rangs: 76 !important; --cote: 20px; }
+  body { line-height: 1.62; } body::after { height: calc(106 * var(--px)); }
+  main, .haut, .mise { width: 100%; padding-top: 34px; padding-bottom: 60px; } main, .mise { margin-bottom: 0; }
+  main > p:first-child, .haut > p:first-child, #ton { top: 6px; } main > p:first-child, .haut > p:first-child { font-size: 16px; } #ton { right: 20px; } main > p:first-child::before, .haut > p:first-child::before { right: 0; }
+  h1 { font-size: 32px; } h2 { font-size: 23px; line-height: 30px; padding-left: 22px; } h2::before { left: 0; top: 11px; } h3 { font-size: 19px !important; }
+  .lead, .haut .intro { font-size: 19px; }
+  main > .warn, main > details { width: calc(100% + 40px); max-width: none; margin-inline: -20px; } .warn { padding-inline: 20px; } details { padding-inline: 20px; } details pre { margin-inline: -20px; }
+  main > pre { width: calc(100% + 40px); max-width: none !important; margin-inline: -20px; } pre { padding: 16px 20px; font-size: 13px; }
+  .tw, main > table { width: calc(100% + 20px) !important; max-width: none !important; margin-right: -20px !important; } main > table { display: block; overflow-x: auto; }
+  table { font-size: 15.5px; } th, td { padding-right: 16px; min-width: 88px; } th:last-child, td:last-child { padding-right: 20px; }
+  .chiffres { gap: 20px; } .chiffres b { font-size: 29px; } body:has(main > .note:first-child) #ton { top: 46px; } main > .glisse { width: calc(100% + 40px); max-width: none !important; margin-inline: -20px; padding-inline: 20px; } .glisse svg { min-width: 900px; } #arbre { overflow-x: auto; margin-inline: -20px; padding-inline: 20px; } aside svg { min-width: calc((var(--wside, 0px) - 22px) * 1.3); }
+  .cote { grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x proximity; } .cote > * { scroll-snap-align: start; }
+  .fiche h3, .fourche > h3 { font-size: 22px !important; } .cap img { width: calc(100% + 40px); max-width: none; margin-inline: -20px; } .fiche details { margin-inline: -20px; } #legende { max-width: 46vw; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media print { html, main, .haut, .mise { background: none; box-shadow: none; } body { padding: 0; color: #000; } body::before, body::after, #ton { display: none; } }

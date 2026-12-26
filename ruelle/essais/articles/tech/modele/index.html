@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" data-lieu="veille">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modèle d'article – Small Humans</title>
+<link rel="stylesheet" href="../style/article.css">
+<script src="../style/article.js"></script>
+</head>
+<body>
+<main>
+<p><a href="../">← Tech &amp; IA</a></p>
+<h1>Modèle d'article : à copier pour en écrire un nouveau</h1>
+<p class="date">26 décembre 2026 · chaque bloc possible, une fois</p>
+<p class="lead">Un chapeau, si l'article en a besoin : une ou deux phrases qui disent tout de suite de quoi il s'agit.</p>
+
+<h2>Le texte</h2>
+<p>Un paragraphe s'écrit entre <code>&lt;p&gt;</code> et <code>&lt;/p&gt;</code>. Il peut porter un <a href="../">lien</a>, un mot <b>important</b>, un mot <em>penché</em>, ou du <code>code</code> dans la phrase. Rien d'autre à régler : la feuille commune s'occupe de la taille, des marges et des quatre heures.</p>
+<ul>
+<li>Une liste à puces, pour des éléments sans ordre.</li>
+<li>Un deuxième élément, assez long pour montrer comment la ligne suivante se range sous la première.</li>
+</ul>
+<ol>
+<li>Une liste numérotée, pour des étapes.</li>
+<li>L'étape d'après.</li>
+</ol>
+<blockquote>Une citation : elle est penchée et décalée, sans guillemets dessinés ni barre de couleur.</blockquote>
+<div class="warn"><b>Un encadré.</b> Pour ce qu'il ne faut pas manquer. Un ou deux par article, pas plus.</div>
+
+<h2>Le code</h2>
+<p>Un bloc de code garde ses espaces ; trop long pour l'écran, il défile dans sa case.</p>
+<pre>git status
+git add tech/mon-article/index.html
+git commit -m "Tech : nouvel article"</pre>
+
+<h2>Un tableau</h2>
+<div class="tw"><table>
+<thead><tr><th>Bloc</th><th>Balise</th><th>Quand</th></tr></thead>
+<tbody>
+<tr><td>Partie</td><td><code>h2</code></td><td>toutes les deux ou trois minutes de lecture</td></tr>
+<tr><td>Encadré</td><td><code>div class="warn"</code></td><td>un risque, un piège</td></tr>
+<tr><td>Repli</td><td><code>details</code></td><td>ce qui n'intéresse que quelques lecteurs</td></tr>
+</tbody></table></div>
+
+<h2>Les images</h2>
+<p>Une image prend toute la place disponible, avec sa légende dessous.</p>
+<figure><img src="image2.jpg" alt="Un phare de nuit, une grosse vague"><figcaption>Une légende courte, qui dit ce qu'il faut regarder.</figcaption></figure>
+<p>Deux images à comparer se mettent dans un bloc <code>div class="cote"</code>.</p>
+<div class="cote">
+<figure><img src="image1.jpg" alt="Une porte de pierre"><figcaption>La première.</figcaption></figure>
+<figure><img src="image2.jpg" alt="Un phare de nuit"><figcaption>La seconde.</figcaption></figure>
+</div>
+<details><summary>Un repli, à ouvrir</summary><p>Le détail, pour qui le veut.</p></details>
+<p class="k">Une note de bas d'article, plus discrète que le texte.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr" data-lieu="methode">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma méthode de travail avec Claude – Small Humans</title>
+<link rel="stylesheet" href="../style/article.css">
+<script src="../style/article.js"></script>
+</head>
+<body>
+<main>
+<p><a href="../">← Tech &amp; IA</a></p>
+<h1>Ma méthode de travail avec Claude</h1>
+<p class="date">22 novembre 2026 · un mois de pratique sur ce site</p>
+<p class="lead">Une IA rapide produit du désordre à la même vitesse. Ce qui a aidé : des mécanismes, pas des règles.</p>
+
+<div class="chiffres">
+ <div><b>~90</b>versions d'un même écran en 2 jours</div>
+ <div><b>1 135</b>captures commitées</div>
+ <div><b>788</b>images entrées en 2 commits</div>
+ <div><b>1 017 → 643</b>fichiers après rangement</div>
+</div>
+
+<h2>1. Le cycle d'un écran</h2>
+<svg viewBox="0 0 360 330" role="img" aria-label="Cycle d'un écran en cinq temps">
+<defs><marker id="f" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#6FA8FF"/></marker></defs>
+<rect class="bx" x="20" y="6" width="230" height="46" rx="6"/><text class="tx b" x="32" y="26">1. Brief chiffré</text><text class="tx s" x="32" y="43">couleurs, px, ms, interdits</text>
+<rect class="bx" x="20" y="72" width="230" height="46" rx="6"/><text class="tx b" x="32" y="92">2. Un parti pris</text><text class="tx s" x="32" y="109">défendu en 3 lignes, pas 3 options</text>
+<rect class="bx" x="20" y="138" width="230" height="46" rx="6"/><text class="tx b" x="32" y="158">3. Rendu sur la vraie page</text><text class="tx s" x="32" y="175">une seule adresse, options dans un bandeau</text>
+<rect class="bx" x="20" y="204" width="230" height="46" rx="6"/><text class="tx b" x="32" y="224">4. Autocritique sur captures</text><text class="tx s" x="32" y="241">ligne à ligne, 3 tours maximum</text>
+<rect class="bx" x="20" y="270" width="230" height="46" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="32" y="290">5. Mon jugement sur iPhone</text><text class="tx s" x="32" y="307">mon retour devient une ligne de brief</text>
+<g class="ar" marker-end="url(#f)"><line x1="135" y1="52" x2="135" y2="70"/><line x1="135" y1="118" x2="135" y2="136"/><line x1="135" y1="184" x2="135" y2="202"/><line x1="135" y1="250" x2="135" y2="268"/></g>
+<path class="ar" marker-end="url(#f)" d="M250 293 H300 V161 H252"/>
+<text class="tx s" x="306" y="230">« pas</text><text class="tx s" x="306" y="244">encore »</text>
+</svg>
+<p class="cap">Rien n'est « fini » tant que chaque ligne du brief n'est pas tenue sur capture.</p>
+
+<h2>2. Avant / après</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>Octobre</th><th>22 nov.</th></tr></thead>
+<tbody>
+<tr><td>Propositions</td><td class="av">3 concepts par passage</td><td class="ap">un parti pris tranché</td></tr>
+<tr><td>Cible</td><td class="av">« plus beau »</td><td class="ap">valeurs chiffrées + « fini quand »</td></tr>
+<tr><td>Essais</td><td class="av">une page par variante</td><td class="ap">la vraie page, un bandeau</td></tr>
+<tr><td>Dépôt</td><td class="av">captures commitées</td><td class="ap">contrôle au commit</td></tr>
+<tr><td>Règles</td><td class="av">une phrase relue ou non</td><td class="ap">un script qui rappelle ou bloque</td></tr>
+</tbody></table></div>
+
+<h2>3. Les mécanismes</h2>
+<div class="tw"><table>
+<thead><tr><th>Mécanisme</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td>Contrôle au commit</td><td>refuse &gt; 20 fichiers, 3 images ou 5 Mo. Sur l'historique : 25 commits refusés sur 796, porteurs de 94 % des images</td></tr>
+<tr><td>Garde de commandes</td><td>bloque ajout global, installs à la volée, suppressions récursives, push forcé</td></tr>
+<tr><td>Contrôle de version</td><td>version affichée = fichier chargé</td></tr>
+<tr><td>Rappel de contrat</td><td>300 caractères quand je parle d'un écran</td></tr>
+<tr><td>Mesure hebdomadaire</td><td>une ligne (fichiers, Mo, images, notes périmées)</td></tr>
+</tbody></table></div>
+<p class="cap">La cause du désordre : un geste précis, le commit qui ramasse un dossier entier. Le remède : un garde-fou à ce moment-là, pas un ménage mensuel.</p>
+
+<h2>4. Un socle commun qui s'améliore</h2>
+<svg viewBox="0 0 360 150" role="img" aria-label="Perso, socle commun, autre contexte, barrière sur les données">
+<rect class="bx" x="6" y="14" width="100" height="62" rx="6" style="stroke:#c59bff"/><text class="tx b" x="56" y="38" text-anchor="middle">Perso</text><text class="tx s" x="56" y="56" text-anchor="middle">ce site</text>
+<rect class="bx" x="130" y="14" width="100" height="62" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="180" y="38" text-anchor="middle">Socle</text><text class="tx s" x="180" y="56" text-anchor="middle">méthode seule</text>
+<rect class="bx" x="254" y="14" width="100" height="62" rx="6" style="stroke:#6FA8FF"/><text class="tx b" x="304" y="38" text-anchor="middle">Autre contexte</text><text class="tx s" x="304" y="56" text-anchor="middle">mêmes règles</text>
+<g class="ar" marker-end="url(#f)"><line x1="106" y1="32" x2="128" y2="32"/><line x1="230" y1="32" x2="252" y2="32"/><line x1="128" y1="52" x2="106" y2="52"/><line x1="252" y1="52" x2="230" y2="52"/></g>
+<path class="ar" d="M56 76 V104 H304 V76" stroke-dasharray="5 4"/>
+<text class="tx s" x="180" y="124" text-anchor="middle">barrière : aucune donnée</text>
+<text class="tx s" x="180" y="140" text-anchor="middle">contrôle avant commit et avant mise en ligne</text>
+</svg>
+<p class="cap">Le socle s'alimente des deux côtés, et chaque côté s'améliore derrière : ce qui marche chez l'autre contexte remonte au socle, puis devient une règle ici (et inversement). Seule la méthode passe.</p>
+
+<svg viewBox="0 0 360 230" role="img" aria-label="Boucle d'auto-amélioration en quatre temps">
+<rect class="bx" x="20" y="6" width="230" height="40" rx="6"/><text class="tx b" x="32" y="24">1. Un essai marche (vérifié)</text><text class="tx s" x="32" y="39">d'un côté ou de l'autre</text>
+<rect class="bx" x="20" y="64" width="230" height="40" rx="6"/><text class="tx b" x="32" y="82">2. Fiche de 8 lignes</text><text class="tx s" x="32" y="97">méthode seule, valeurs fictives</text>
+<rect class="bx" x="20" y="122" width="230" height="40" rx="6"/><text class="tx b" x="32" y="140">3. L'autre côté l'essaie</text><text class="tx s" x="32" y="155">à sa reprise</text>
+<rect class="bx" x="20" y="180" width="230" height="40" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="32" y="198">4. Verdict daté</text><text class="tx s" x="32" y="213">adoptée · essai · rejetée</text>
+<g class="ar" marker-end="url(#f)"><line x1="135" y1="46" x2="135" y2="62"/><line x1="135" y1="104" x2="135" y2="120"/><line x1="135" y1="162" x2="135" y2="178"/></g>
+<path class="ar" marker-end="url(#f)" d="M250 200 H300 V26 H252" stroke-dasharray="5 4"/>
+<text class="tx s" x="306" y="110">règle</text><text class="tx s" x="306" y="124">adoptée</text><text class="tx s" x="306" y="138">= une règle</text><text class="tx s" x="306" y="152">retirée</text>
+</svg>
+<p class="cap">Sans verdict au bout de 4 semaines, la fiche est retirée. Un essai raté s'écrit aussi.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Fiche du socle</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td>Rendu visuel : brief chiffré, un seul parti pris</td><td><span class="st p">probable</span></td></tr>
+<tr><td>Tester une page sur l'iPhone depuis le PC, sans rien publier</td><td><span class="st c">confirmé</span></td></tr>
+<tr><td>Une démarche venue de l'autre contexte</td><td><span class="st p">à juger ici</span></td></tr>
+</tbody></table></div>
+<p class="cap">Le sens retour est écrit mais pas encore éprouvé : aucune fiche reçue n'a encore son verdict.</p>
+
+<h2>5. Ce que je referais autrement</h2>
+<ul class="l">
+<li><b>Trop tôt :</b> des règles sans incident réel pour les justifier. Une partie a été retirée à l'audit.</li>
+<li><b>Trop de choix :</b> trois pistes à chaque passage. Un avis tranché que je peux refuser va plus vite.</li>
+<li><b>À garder :</b> le jugement sur téléphone réel, un brief chiffré, un garde-fou pour tout ce qui s'est répété deux fois.</li>
+</ul>
+
+<details><summary>Pourquoi cet article arrive tard</summary>
+<p class="cap" style="margin:.4em 0 .8em">Le site avait reçu 131 modifications depuis le dernier article sans qu'aucun mécanisme dise « ceci mérite d'être raconté ». La suite : compter les faits datés sans article et le signaler à la revue de la semaine.</p>
+</details>
+</main>
+</body>
+</html>
