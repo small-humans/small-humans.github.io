@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ruelle : croquis, mur détaché et montagnes</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fbf7ee;font:500 15px/1.4 "Segoe UI",system-ui,sans-serif}
+#plan{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(100vw,calc((100vh - 60px)*2));aspect-ratio:2;display:grid;place-items:center}
+#plan img{width:100%;display:none} #plan img.vu{display:block}
+#plan.tout{grid-template-columns:1fr 1fr;gap:8px} #plan.tout img{display:block}
+nav{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:#2b2a28;background:#fff;border:1px solid #8d8678;border-radius:6px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#1f63b0;border-color:#1f63b0;color:#fff}
+button:focus-visible{outline:2px solid #2b2a28;outline-offset:2px}
+</style></head><body>
+<div id="plan" class="tout"><img src="mur_aube.svg" alt="Croquis à l’aube"><img src="mur_jour.svg" alt="Croquis de jour"><img src="mur_soir.svg" alt="Croquis le soir"><img src="mur_nuit.svg" alt="Croquis la nuit"></div>
+<nav aria-label="Vues"><button aria-pressed="true">Les quatre</button><button>Aube</button><button>Jour</button><button>Soir</button><button>Nuit</button></nav>
+<script>
+const b=[...document.querySelectorAll('button')],im=[...document.querySelectorAll('img')],pl=document.getElementById('plan');let n=0
+function va(k){n=(k+5)%5;pl.className=n?'':'tout';im.forEach((x,i)=>x.className=i===n-1?'vu':'');b.forEach((x,i)=>x.setAttribute('aria-pressed',i===n))}
+b.forEach((x,i)=>x.onclick=()=>va(i));addEventListener('keydown',e=>{if(e.key==='ArrowRight')va(n+1);if(e.key==='ArrowLeft')va(n-1)})
+</script></body></html>
