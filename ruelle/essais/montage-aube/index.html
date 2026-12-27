@@ -26,6 +26,7 @@ let vue = new URLSearchParams(location.search).get('vue'); if (!VUES[vue]) vue =
 for (const k in VUES) { new Image().src = VUES[k][1]; const b = document.createElement('button'); b.textContent = VUES[k][0]; b.dataset.k = k; b.onclick = () => { vue = k; montre() }; nav.append(b) }
 let sans = false; for (const k of SANS) new Image().src = VUES[k][1].replace('.png', '-sans-train.png')
 const tr = document.createElement('button'); tr.textContent = 'Sans train'; tr.onclick = () => { sans = !sans; montre() }; nav.append(tr)
+const an = document.createElement('button'); an.textContent = 'Version animée'; an.onclick = () => location.href = '../vivante/'; nav.append(an);
 const r = document.createElement('button'); r.textContent = 'Repères'; r.onclick = () => { document.body.classList.toggle('reperes'); montre() }; nav.append(r)
 function montre() {
   tr.disabled = !SANS.includes(vue); tr.setAttribute('aria-pressed', sans && !tr.disabled); im.src = sans && !tr.disabled ? VUES[vue][1].replace('.png', '-sans-train.png') : VUES[vue][1]; im.alt = VUES[vue][0]; if (!REP.includes(vue)) document.body.classList.remove('reperes')
