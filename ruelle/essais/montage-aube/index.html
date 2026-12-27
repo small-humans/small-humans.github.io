@@ -17,16 +17,16 @@ li{margin:3px 0} body:not(.reperes) ol, body:not(.reperes) #plan b{display:none}
 <ol id="legende"></ol>
 <nav aria-label="Vues"></nav>
 <script>
-const VUES = { nouvelle: ['Nouvelle aube', 'nouvelle.png'], ancienne: ['Ancienne aube', 'ancienne.png'] }
-const POINTS = [[318,62,'Encoche dans le mur, fermée par le feuillage'],[300,86,'Viaduc entre les vallons, le même train en plus petit'],[447,130,'Mur effondré par paliers'],[585,60,'Montagne : forêt, puis roche nue ; soleil derrière la pointe'],[580,122,'Pont à arche entre deux versants'],[583,200,'Tunnel du bas et courbe des rails, entiers dans le cadre'],[522,180,'Poste d’aiguillage, à l’air libre'],[405,150,'Rayons venus du soleil, derrière la gare'],[42,262,'Lampadaire et homme encapuchonné à gauche']]
+const VUES = { nouvelle: ['Nouvelle aube', 'nouvelle.png'], montagneb: ['Autre montagne', 'montagne-b.png'], precedente: ['Premier essai', 'precedente.png'], ancienne: ['Ancienne aube', 'ancienne.png'] }, REP = ['nouvelle', 'montagneb']
+const POINTS = [[212,62,'Grosse branche née du tronc, même écorce, feuillage à la base et au milieu'],[318,72,'Viaduc courbe, à la hauteur du pont métallique'],[310,121,'Passage de l’escalier dans la balustrade'],[425,78,'Pierres cassées de la couleur du mur'],[608,45,'Montagne qui part de la forêt'],[260,216,'Feux follets : deux bocaux pendus, lueur douce'],[309,236,'Voyageuse devant le tableau des horaires'],[508,248,'Fin du quai : pierre d’angle et talus d’herbe'],[520,232,'Poste sur poteaux de bois, écarté des rails'],[588,214,'Rail qui se perd sous les arbres'],[78,254,'Butoir de fin de voie'],[32,262,'Vagabond adossé, longue cape']]
 const plan = document.getElementById('plan'), nav = document.querySelector('nav'), im = new Image(); plan.append(im)
 POINTS.forEach(([x, y, t], i) => { const b = document.createElement('b'), li = document.createElement('li'); b.textContent = i + 1; li.textContent = t; plan.append(b); document.getElementById('legende').append(li) })
 let vue = new URLSearchParams(location.search).get('vue'); if (!VUES[vue]) vue = 'nouvelle'
 for (const k in VUES) { new Image().src = VUES[k][1]; const b = document.createElement('button'); b.textContent = VUES[k][0]; b.dataset.k = k; b.onclick = () => { vue = k; montre() }; nav.append(b) }
 const r = document.createElement('button'); r.textContent = 'Repères'; r.onclick = () => { document.body.classList.toggle('reperes'); montre() }; nav.append(r)
 function montre() {
-  im.src = VUES[vue][1]; im.alt = VUES[vue][0]; if (vue === 'ancienne') document.body.classList.remove('reperes')
-  nav.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === vue)); r.setAttribute('aria-pressed', document.body.classList.contains('reperes')); r.disabled = vue === 'ancienne'
+  im.src = VUES[vue][1]; im.alt = VUES[vue][0]; if (!REP.includes(vue)) document.body.classList.remove('reperes')
+  nav.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === vue)); r.setAttribute('aria-pressed', document.body.classList.contains('reperes')); r.disabled = !REP.includes(vue)
   cadre()
 }
 // l'image remplit toujours la largeur ; à 1920 px de large, un px de dessin = 3 px d'écran
@@ -35,6 +35,6 @@ function cadre() {
   im.style.width = innerWidth + 'px'; im.style.height = h + 'px'; im.style.left = 0; im.style.top = y + 'px'
   plan.querySelectorAll('b').forEach((b, i) => { b.style.left = POINTS[i][0] * e + 'px'; b.style.top = y + POINTS[i][1] * e + 'px' })
 }
-addEventListener('resize', cadre); addEventListener('keydown', ev => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { vue = vue === 'nouvelle' ? 'ancienne' : 'nouvelle'; montre() } })
+addEventListener('resize', cadre); addEventListener('keydown', ev => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const c = Object.keys(VUES); vue = c[(c.indexOf(vue) + (ev.key === 'ArrowRight' ? 1 : c.length - 1)) % c.length]; montre() } })
 montre()
 </script></body></html>
