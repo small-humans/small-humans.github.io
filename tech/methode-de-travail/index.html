@@ -4,42 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma méthode de travail avec Claude – Small Humans</title>
-<style>
-@font-face{font-family:Raleway;src:url(../../cinema/Raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--fond:#0b1020;--carte:#121a33;--bord:#24305a;--texte:#dfe6f7;--doux:#9fb0d8;--accent:#6FA8FF;--ok:#7fd6a0;--ko:#ff8a7a;--att:#f2c46d;--nv:#c59bff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 Raleway,system-ui,sans-serif}
-main{max-width:40rem;margin:0 auto;padding:20px 16px 64px}
-a{color:var(--accent)}
-h1{font-size:1.5rem;margin:.2em 0 .1em}
-.date{color:#46557a;font-size:.85rem;margin:0 0 1em}
-.lead{color:var(--doux);margin:0 0 1.2em}
-h2{font-size:1.1rem;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--bord)}
-.cap{color:var(--doux);font-size:.88rem;margin:.3em 0 0}
-.chiffres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 .5em}
-.chiffres div{background:var(--carte);border:1px solid var(--bord);border-radius:8px;padding:8px 10px;font-size:.82rem;color:var(--doux)}
-.chiffres b{display:block;color:var(--accent);font-size:1.45rem;line-height:1.15;font-weight:600}
-svg{width:100%;height:auto;max-width:420px;display:block;margin:.6em auto}
-.bx{fill:var(--carte);stroke:var(--bord)}
-.tx{fill:var(--texte);font:12.5px Raleway,system-ui,sans-serif}
-.tx.b{font-weight:600}
-.tx.s{fill:var(--doux);font-size:11.5px}
-.ar{stroke:var(--accent);stroke-width:1.5;fill:none}
-.tw{overflow-x:auto;margin:.6em 0}
-table{border-collapse:collapse;font-size:.84rem;min-width:100%}
-th,td{border:1px solid var(--bord);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--carte);color:#9fb8ee;font-weight:600}
-td.av{color:var(--ko)}td.ap{color:var(--ok)}
-.st{font-size:.75rem;border:1px solid var(--bord);border-radius:999px;padding:0 8px;white-space:nowrap}
-.st.c{color:var(--ok);border-color:var(--ok)}.st.p{color:var(--att);border-color:var(--att)}
-ul.l{margin:.4em 0;padding-left:1.1em}ul.l li{margin:.3em 0}
-details{background:var(--carte);border:1px solid var(--bord);border-radius:8px;padding:2px 12px;margin:.8em 0}
-summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
-</style>
+<script>(()=>{let t;try{t=localStorage.getItem('articles.ton')}catch(e){}document.documentElement.dataset.ton=t==='clair'||t==='sombre'?t:matchMedia('(prefers-color-scheme:light)').matches?'clair':'sombre'})()</script>
+<link rel="stylesheet" href="/tech/article.css">
+<script src="/tech/article.js" defer></script>
 </head>
 <body>
+<nav class="barre" aria-label="Retour et affichage"><a class="retour" href="/tech/">← Tech &amp; IA</a></nav>
 <main>
-<p><a href="../">← Tech &amp; IA</a></p>
 <h1>Ma méthode de travail avec Claude</h1>
 <p class="date">22 novembre 2026 · un mois de pratique sur ce site</p>
 <p class="lead">Une IA rapide produit du désordre à la même vitesse. Ce qui a aidé : des mécanismes, pas des règles.</p>
@@ -52,16 +23,16 @@ summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-it
 </div>
 
 <h2>1. Le cycle d'un écran</h2>
-<svg viewBox="0 0 360 330" role="img" aria-label="Cycle d'un écran en cinq temps">
-<defs><marker id="f" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#6FA8FF"/></marker></defs>
-<rect class="bx" x="20" y="6" width="230" height="46" rx="6"/><text class="tx b" x="32" y="26">1. Brief chiffré</text><text class="tx s" x="32" y="43">couleurs, px, ms, interdits</text>
-<rect class="bx" x="20" y="72" width="230" height="46" rx="6"/><text class="tx b" x="32" y="92">2. Un parti pris</text><text class="tx s" x="32" y="109">défendu en 3 lignes, pas 3 options</text>
-<rect class="bx" x="20" y="138" width="230" height="46" rx="6"/><text class="tx b" x="32" y="158">3. Rendu sur la vraie page</text><text class="tx s" x="32" y="175">une seule adresse, options dans un bandeau</text>
-<rect class="bx" x="20" y="204" width="230" height="46" rx="6"/><text class="tx b" x="32" y="224">4. Autocritique sur captures</text><text class="tx s" x="32" y="241">ligne à ligne, 3 tours maximum</text>
-<rect class="bx" x="20" y="270" width="230" height="46" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="32" y="290">5. Mon jugement sur iPhone</text><text class="tx s" x="32" y="307">mon retour devient une ligne de brief</text>
-<g class="ar" marker-end="url(#f)"><line x1="135" y1="52" x2="135" y2="70"/><line x1="135" y1="118" x2="135" y2="136"/><line x1="135" y1="184" x2="135" y2="202"/><line x1="135" y1="250" x2="135" y2="268"/></g>
-<path class="ar" marker-end="url(#f)" d="M250 293 H300 V161 H252"/>
-<text class="tx s" x="306" y="230">« pas</text><text class="tx s" x="306" y="244">encore »</text>
+<svg class="ample" viewBox="0 0 400 330" role="img" aria-label="Cycle d'un écran en cinq temps">
+<defs><marker id="f" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="pointe" d="M0,0 L8,4 L0,8z"/></marker></defs>
+<rect class="bx" x="4" y="6" width="296" height="46" rx="6"/><text class="tx b" x="18" y="26">1. Brief chiffré</text><text class="tx s" x="18" y="43">couleurs, px, ms, interdits</text>
+<rect class="bx" x="4" y="72" width="296" height="46" rx="6"/><text class="tx b" x="18" y="92">2. Un parti pris</text><text class="tx s" x="18" y="109">défendu en 3 lignes, pas 3 options</text>
+<rect class="bx" x="4" y="138" width="296" height="46" rx="6"/><text class="tx b" x="18" y="158">3. Rendu sur la vraie page</text><text class="tx s" x="18" y="175">une seule adresse, options dans un bandeau</text>
+<rect class="bx" x="4" y="204" width="296" height="46" rx="6"/><text class="tx b" x="18" y="224">4. Autocritique sur captures</text><text class="tx s" x="18" y="241">ligne à ligne, 3 tours maximum</text>
+<rect class="bx fort" x="4" y="270" width="296" height="46" rx="6"/><text class="tx b" x="18" y="290">5. Mon jugement sur iPhone</text><text class="tx s" x="18" y="307">mon retour devient une ligne de brief</text>
+<g class="ar" marker-end="url(#f)"><line x1="150" y1="52" x2="150" y2="70"/><line x1="150" y1="118" x2="150" y2="136"/><line x1="150" y1="184" x2="150" y2="202"/><line x1="150" y1="250" x2="150" y2="268"/></g>
+<path class="ar" marker-end="url(#f)" d="M300 293 H336 V161 H302"/>
+<text class="tx s" x="341" y="230">« pas</text><text class="tx s" x="341" y="244">encore »</text>
 </svg>
 <p class="cap">Rien n'est « fini » tant que chaque ligne du brief n'est pas tenue sur capture.</p>
 
@@ -89,25 +60,25 @@ summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-it
 <p class="cap">La cause du désordre : un geste précis, le commit qui ramasse un dossier entier. Le remède : un garde-fou à ce moment-là, pas un ménage mensuel.</p>
 
 <h2>4. Un socle commun qui s'améliore</h2>
-<svg viewBox="0 0 360 150" role="img" aria-label="Perso, socle commun, autre contexte, barrière sur les données">
-<rect class="bx" x="6" y="14" width="100" height="62" rx="6" style="stroke:#c59bff"/><text class="tx b" x="56" y="38" text-anchor="middle">Perso</text><text class="tx s" x="56" y="56" text-anchor="middle">ce site</text>
-<rect class="bx" x="130" y="14" width="100" height="62" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="180" y="38" text-anchor="middle">Socle</text><text class="tx s" x="180" y="56" text-anchor="middle">méthode seule</text>
-<rect class="bx" x="254" y="14" width="100" height="62" rx="6" style="stroke:#6FA8FF"/><text class="tx b" x="304" y="38" text-anchor="middle">Autre contexte</text><text class="tx s" x="304" y="56" text-anchor="middle">mêmes règles</text>
-<g class="ar" marker-end="url(#f)"><line x1="106" y1="32" x2="128" y2="32"/><line x1="230" y1="32" x2="252" y2="32"/><line x1="128" y1="52" x2="106" y2="52"/><line x1="252" y1="52" x2="230" y2="52"/></g>
-<path class="ar" d="M56 76 V104 H304 V76" stroke-dasharray="5 4"/>
-<text class="tx s" x="180" y="124" text-anchor="middle">barrière : aucune donnée</text>
-<text class="tx s" x="180" y="140" text-anchor="middle">contrôle avant commit et avant mise en ligne</text>
+<svg class="ample" viewBox="0 0 396 150" role="img" aria-label="Perso, socle commun, autre contexte, barrière sur les données">
+<rect class="bx" x="2" y="14" width="118" height="62" rx="6"/><text class="tx b" x="61" y="38" text-anchor="middle">Perso</text><text class="tx s" x="61" y="56" text-anchor="middle">ce site</text>
+<rect class="bx fort" x="139" y="14" width="118" height="62" rx="6"/><text class="tx b" x="198" y="38" text-anchor="middle">Socle</text><text class="tx s" x="198" y="56" text-anchor="middle">méthode seule</text>
+<rect class="bx" x="276" y="14" width="118" height="62" rx="6"/><text class="tx b" x="335" y="38" text-anchor="middle">Autre contexte</text><text class="tx s" x="335" y="56" text-anchor="middle">mêmes règles</text>
+<g class="ar" marker-end="url(#f)"><line x1="120" y1="32" x2="137" y2="32"/><line x1="257" y1="32" x2="274" y2="32"/><line x1="139" y1="52" x2="122" y2="52"/><line x1="276" y1="52" x2="259" y2="52"/></g>
+<path class="ar" d="M61 76 V104 H335 V76" stroke-dasharray="5 4"/>
+<text class="tx s" x="198" y="124" text-anchor="middle">barrière : aucune donnée</text>
+<text class="tx s" x="198" y="140" text-anchor="middle">contrôle avant commit et avant mise en ligne</text>
 </svg>
 <p class="cap">Le socle s'alimente des deux côtés, et chaque côté s'améliore derrière : ce qui marche chez l'autre contexte remonte au socle, puis devient une règle ici (et inversement). Seule la méthode passe.</p>
 
-<svg viewBox="0 0 360 230" role="img" aria-label="Boucle d'auto-amélioration en quatre temps">
-<rect class="bx" x="20" y="6" width="230" height="40" rx="6"/><text class="tx b" x="32" y="24">1. Un essai marche (vérifié)</text><text class="tx s" x="32" y="39">d'un côté ou de l'autre</text>
-<rect class="bx" x="20" y="64" width="230" height="40" rx="6"/><text class="tx b" x="32" y="82">2. Fiche de 8 lignes</text><text class="tx s" x="32" y="97">méthode seule, valeurs fictives</text>
-<rect class="bx" x="20" y="122" width="230" height="40" rx="6"/><text class="tx b" x="32" y="140">3. L'autre côté l'essaie</text><text class="tx s" x="32" y="155">à sa reprise</text>
-<rect class="bx" x="20" y="180" width="230" height="40" rx="6" style="stroke:#7fd6a0"/><text class="tx b" x="32" y="198">4. Verdict daté</text><text class="tx s" x="32" y="213">adoptée · essai · rejetée</text>
-<g class="ar" marker-end="url(#f)"><line x1="135" y1="46" x2="135" y2="62"/><line x1="135" y1="104" x2="135" y2="120"/><line x1="135" y1="162" x2="135" y2="178"/></g>
-<path class="ar" marker-end="url(#f)" d="M250 200 H300 V26 H252" stroke-dasharray="5 4"/>
-<text class="tx s" x="306" y="110">règle</text><text class="tx s" x="306" y="124">adoptée</text><text class="tx s" x="306" y="138">= une règle</text><text class="tx s" x="306" y="152">retirée</text>
+<svg class="ample" viewBox="0 0 380 230" role="img" aria-label="Boucle d'auto-amélioration en quatre temps">
+<rect class="bx" x="4" y="6" width="256" height="40" rx="6"/><text class="tx b" x="18" y="24">1. Un essai marche (vérifié)</text><text class="tx s" x="18" y="39">d'un côté ou de l'autre</text>
+<rect class="bx" x="4" y="64" width="256" height="40" rx="6"/><text class="tx b" x="18" y="82">2. Fiche de 8 lignes</text><text class="tx s" x="18" y="97">méthode seule, valeurs fictives</text>
+<rect class="bx" x="4" y="122" width="256" height="40" rx="6"/><text class="tx b" x="18" y="140">3. L'autre côté l'essaie</text><text class="tx s" x="18" y="155">à sa reprise</text>
+<rect class="bx fort" x="4" y="180" width="256" height="40" rx="6"/><text class="tx b" x="18" y="198">4. Verdict daté</text><text class="tx s" x="18" y="213">adoptée · essai · rejetée</text>
+<g class="ar" marker-end="url(#f)"><line x1="132" y1="46" x2="132" y2="62"/><line x1="132" y1="104" x2="132" y2="120"/><line x1="132" y1="162" x2="132" y2="178"/></g>
+<path class="ar" marker-end="url(#f)" d="M260 200 H298 V26 H262" stroke-dasharray="5 4"/>
+<text class="tx s" x="305" y="110">règle</text><text class="tx s" x="305" y="124">adoptée</text><text class="tx s" x="305" y="138">= une règle</text><text class="tx s" x="305" y="152">retirée</text>
 </svg>
 <p class="cap">Sans verdict au bout de 4 semaines, la fiche est retirée. Un essai raté s'écrit aussi.</p>
 
@@ -121,15 +92,16 @@ summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-it
 <p class="cap">Le sens retour est écrit mais pas encore éprouvé : aucune fiche reçue n'a encore son verdict.</p>
 
 <h2>5. Ce que je referais autrement</h2>
-<ul class="l">
+<ul>
 <li><b>Trop tôt :</b> des règles sans incident réel pour les justifier. Une partie a été retirée à l'audit.</li>
 <li><b>Trop de choix :</b> trois pistes à chaque passage. Un avis tranché que je peux refuser va plus vite.</li>
 <li><b>À garder :</b> le jugement sur téléphone réel, un brief chiffré, un garde-fou pour tout ce qui s'est répété deux fois.</li>
 </ul>
 
 <details><summary>Pourquoi cet article arrive tard</summary>
-<p class="cap" style="margin:.4em 0 .8em">Le site avait reçu 131 modifications depuis le dernier article sans qu'aucun mécanisme dise « ceci mérite d'être raconté ». La suite : compter les faits datés sans article et le signaler à la revue de la semaine.</p>
+<p class="cap">Le site avait reçu 131 modifications depuis le dernier article sans qu'aucun mécanisme dise « ceci mérite d'être raconté ». La suite : compter les faits datés sans article et le signaler à la revue de la semaine.</p>
 </details>
+<p class="fin"><a class="retour" href="/tech/">← Tech &amp; IA</a></p>
 </main>
 </body>
 </html>

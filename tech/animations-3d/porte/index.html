@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cheminement des animations 3D – Small Humans</title>
+<script>(()=>{let t;try{t=localStorage.getItem('articles.ton')}catch(e){}document.documentElement.dataset.ton=t==='clair'||t==='sombre'?t:matchMedia('(prefers-color-scheme:light)').matches?'clair':'sombre'})()</script>
 <link rel="stylesheet" href="../cheminement.css">
+<link rel="stylesheet" href="/tech/article.css">
+<script src="/tech/article.js" defer></script>
+<style>[data-sujet] .nd text:not(.d){font-size:11.1px}</style>
 </head>
 <body data-sujet="porte">
+<nav class="barre" aria-label="Retour et affichage"><a class="retour" href="/tech/">← Tech &amp; IA</a></nav>
 <header class="haut">
-<p><a href="../../">← Tech &amp; IA</a></p>
 <h1 id="titre"></h1>
 <p class="date">Cheminement des animations 3D · 31 octobre 2026</p>
 <p class="intro" id="intro"></p>
@@ -29,6 +33,7 @@
 <p class="aide">Les captures sont refaites à partir des anciennes versions conservées dans l'atelier ; les rendus en direct sont ces mêmes versions. Le modèle indiqué est celui de la session principale ; l'effort n'est pas lisible dans les traces.</p>
 </main>
 </div>
+<p class="fin"><a class="retour" href="/tech/">← Tech &amp; IA</a></p>
 <div id="visio" role="dialog" aria-modal="true" aria-label="Rendu en direct">
 <div id="vbar"><span class="tit" id="vtit"></span><span id="vbtn" class="btns"></span><a id="vopen" href="#" target="_blank" rel="noopener">Plein écran ↗</a><button id="vclose">Fermer ✕</button></div>
 <iframe id="vframe" title="Rendu three.js" src="about:blank" allow="fullscreen"></iframe>

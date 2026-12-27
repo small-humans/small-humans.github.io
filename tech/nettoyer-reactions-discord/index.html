@@ -4,41 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nettoyer les réactions Discord – Small Humans</title>
+<script>(()=>{let t;try{t=localStorage.getItem('articles.ton')}catch(e){}document.documentElement.dataset.ton=t==='clair'||t==='sombre'?t:matchMedia('(prefers-color-scheme:light)').matches?'clair':'sombre'})()</script>
+<link rel="stylesheet" href="/tech/article.css">
+<script src="/tech/article.js" defer></script>
 <style>
-@font-face{font-family:Raleway;src:url(../../cinema/Raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark}
-body{margin:0;background:#0b1020;color:#dfe6f7;font:16px/1.55 Raleway,system-ui,sans-serif}
-main{max-width:40rem;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:1.5rem;margin:.2em 0 .1em}
-.date{color:#46557a;font-size:.85rem;margin:0 0 1.2em}
-a{color:#6FA8FF}
-h2{font-size:1.1rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:1px solid #24305a}
-li{margin:.35em 0}
-code{font-size:.86em;background:#121a33;padding:1px 5px;border-radius:4px}
-pre{background:#121a33;border:1px solid #24305a;border-radius:8px;padding:10px 12px;overflow-x:auto;font:.78rem/1.45 ui-monospace,Consolas,monospace;color:#c9d3f0;margin:.6em 0}
-.tw{overflow-x:auto;margin:.6em 0}
-table{border-collapse:collapse;font-size:.82rem;min-width:100%}
-th,td{border:1px solid #24305a;padding:5px 8px;text-align:left;vertical-align:top}
-th{background:#121a33;color:#9fb8ee;font-weight:600}
-.k{color:#9fb0d8;font-size:.9rem}
-svg{width:100%;height:auto;max-width:420px;display:block;margin:.8em auto}
-.bx{fill:#121a33;stroke:#24305a}
-.bx.good{stroke:#4ade80}.bx.bad{stroke:#f87171}.bx.amb{stroke:#fbbf24}
-.tx{fill:#dfe6f7;font:12.5px Raleway,system-ui,sans-serif}
-.tx.b{font-weight:600}
-.tx.s{fill:#9fb0d8;font-size:11.5px}
-.tx.m{font:11px ui-monospace,Consolas,monospace;fill:#c9d3f0}
-.ar{stroke:#6FA8FF;stroke-width:1.5;fill:none}
-.ck{fill:#121a33;stroke:#6FA8FF;stroke-width:1.5}
-.ct{stroke:#6FA8FF;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cx{stroke:#f87171;stroke-width:2.2;fill:none;stroke-linecap:round}
-.lire{color:#9fb0d8;font-size:.85rem;margin:-.2em 0 1em;text-align:center}
-.warn{background:#121a33;border-left:3px solid #6FA8FF;padding:8px 12px;border-radius:0 8px 8px 0;margin:.8em 0}
+/* cases à cocher du schéma des permissions */
+.ck{fill:var(--carte);stroke:var(--lien);stroke-width:1.5}
+.ct,.cx{fill:none;stroke:var(--lien);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cx{stroke:var(--ko)}
 </style>
 </head>
 <body>
+<nav class="barre" aria-label="Retour et affichage"><a class="retour" href="/tech/">← Tech &amp; IA</a></nav>
 <main>
-<p><a href="../">← Tech &amp; IA</a></p>
 <h1>Retirer en masse les réactions des anciens membres d'un Discord</h1>
 <p class="date">22 novembre 2026 · pas à pas, avec un petit bot jetable et un script en simulation d'abord</p>
 
@@ -47,12 +25,12 @@ svg{width:100%;height:auto;max-width:420px;display:block;margin:.8em auto}
 
 <h2>Le principe en un coup d'œil</h2>
 <svg viewBox="0 0 360 250" role="img" aria-label="Pour chaque compte ayant réagi : présent, on ne touche pas ; parti, la réaction est retirée ; autre erreur, le script s'arrête" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6FA8FF" stroke-width="1.6"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--lien)" stroke-width="1.6"/></marker></defs>
 <rect class="bx" x="70" y="6" width="220" height="40" rx="6"/>
 <text class="tx b" x="180" y="24" text-anchor="middle">Message de rôles</text>
 <text class="tx s" x="180" y="39" text-anchor="middle">des centaines de réactions</text>
 <line class="ar" x1="180" y1="46" x2="180" y2="66" marker-end="url(#a)"/>
-<rect class="bx" x="70" y="68" width="220" height="40" rx="6"/>
+<rect class="bx" x="60" y="68" width="240" height="40" rx="6"/>
 <text class="tx b" x="180" y="86" text-anchor="middle">Pour chaque compte</text>
 <text class="tx s" x="180" y="101" text-anchor="middle">qui a réagi, le script demande à Discord</text>
 <line class="ar" x1="180" y1="108" x2="180" y2="128" marker-end="url(#a)"/>
@@ -102,8 +80,8 @@ svg{width:100%;height:auto;max-width:420px;display:block;margin:.8em auto}
 <text class="tx b" x="58" y="65">Voir les anciens messages</text><text class="tx s" x="58" y="80">pour lire le message de rôles</text>
 <rect class="ck" x="20" y="94" width="24" height="24" rx="5"/><path class="ct" d="M26 106 L31 111 L39 100"/>
 <text class="tx b" x="58" y="107">Gérer les messages</text><text class="tx s" x="58" y="122">pour retirer une réaction</text>
-<rect class="ck" x="20" y="136" width="24" height="24" rx="5" style="stroke:#f87171"/><path class="cx" d="M27 143 L37 153 M37 143 L27 153"/>
-<text class="tx b" x="58" y="149" style="fill:#f87171">Administrateur</text><text class="tx s" x="58" y="164">jamais : le bot n'en a pas besoin</text>
+<rect class="ck" x="20" y="136" width="24" height="24" rx="5" style="stroke:var(--ko)"/><path class="cx" d="M27 143 L37 153 M37 143 L27 153"/>
+<text class="tx b" x="58" y="149" style="fill:var(--ko)">Administrateur</text><text class="tx s" x="58" y="164">jamais : le bot n'en a pas besoin</text>
 </svg>
 <div class="tw"><table><thead><tr><th>Case (en français)</th><th>Nom anglais</th><th>Pourquoi</th></tr></thead><tbody>
 <tr><td>Voir les salons</td><td>View Channels</td><td>trouver le salon</td></tr>
@@ -122,7 +100,7 @@ svg{width:100%;height:auto;max-width:420px;display:block;margin:.8em auto}
 <li>Clic droit sur chaque message de rôles, <b>Copier l'identifiant du message</b>.</li>
 </ol>
 <svg viewBox="0 0 360 190" role="img" aria-label="Le salon va dans CHANNEL_ID, les messages vont dans la liste MESSAGE_IDS" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6FA8FF" stroke-width="1.6"/></marker></defs>
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--lien)" stroke-width="1.6"/></marker></defs>
 <text class="tx s" x="8" y="9">Dans Discord (clic droit)</text><text class="tx s" x="206" y="9">Dans le script</text>
 <rect class="bx" x="8" y="16" width="150" height="44" rx="6"/>
 <text class="tx b" x="83" y="34" text-anchor="middle">Le salon</text><text class="tx s" x="83" y="50" text-anchor="middle">Copier l'identifiant</text>
@@ -160,23 +138,23 @@ svg{width:100%;height:auto;max-width:420px;display:block;margin:.8em auto}
 ]</pre>
 <p><b>Règle importante :</b> tous les messages d'une exécution doivent être dans le <b>même salon</b>, celui de <code>CHANNEL_ID</code>.</p>
 <svg viewBox="0 0 360 150" role="img" aria-label="Les messages du salon configuré sont traités, ceux d'un autre salon sont ignorés" xmlns="http://www.w3.org/2000/svg">
-<rect class="bx good" x="8" y="8" width="168" height="134" rx="6"/>
-<text class="tx b" x="92" y="28" text-anchor="middle">Salon A (CHANNEL_ID)</text>
-<rect class="bx" x="24" y="40" width="136" height="26" rx="5"/><text class="tx s" x="92" y="57" text-anchor="middle">message 1 : traité</text>
-<rect class="bx" x="24" y="72" width="136" height="26" rx="5"/><text class="tx s" x="92" y="89" text-anchor="middle">message 2 : traité</text>
-<rect class="bx" x="24" y="104" width="136" height="26" rx="5"/><text class="tx s" x="92" y="121" text-anchor="middle">message 3 : traité</text>
-<rect class="bx bad" x="188" y="8" width="164" height="134" rx="6"/>
-<text class="tx b" x="270" y="28" text-anchor="middle">Salon B</text>
-<rect class="bx" x="204" y="40" width="132" height="26" rx="5"/><text class="tx s" x="270" y="57" text-anchor="middle">message 4 : ignoré</text>
-<text class="tx s" x="270" y="88" text-anchor="middle">« introuvable dans ce salon »</text>
-<text class="tx s" x="270" y="108" text-anchor="middle">relance avec le CHANNEL_ID</text>
-<text class="tx s" x="270" y="124" text-anchor="middle">du salon B et le message 4</text>
+<rect class="bx good" x="8" y="8" width="158" height="134" rx="6"/>
+<text class="tx b" x="87" y="28" text-anchor="middle">Salon A (CHANNEL_ID)</text>
+<rect class="bx" x="19" y="40" width="136" height="26" rx="5"/><text class="tx s" x="87" y="57" text-anchor="middle">message 1 : traité</text>
+<rect class="bx" x="19" y="72" width="136" height="26" rx="5"/><text class="tx s" x="87" y="89" text-anchor="middle">message 2 : traité</text>
+<rect class="bx" x="19" y="104" width="136" height="26" rx="5"/><text class="tx s" x="87" y="121" text-anchor="middle">message 3 : traité</text>
+<rect class="bx bad" x="176" y="8" width="176" height="134" rx="6"/>
+<text class="tx b" x="264" y="28" text-anchor="middle">Salon B</text>
+<rect class="bx" x="198" y="40" width="132" height="26" rx="5"/><text class="tx s" x="264" y="57" text-anchor="middle">message 4 : ignoré</text>
+<text class="tx s" x="264" y="88" text-anchor="middle">« introuvable dans ce salon »</text>
+<text class="tx s" x="264" y="108" text-anchor="middle">relance avec le CHANNEL_ID</text>
+<text class="tx s" x="264" y="124" text-anchor="middle">du salon B et le message 4</text>
 </svg>
 <p class="k">Un message d'un autre salon ne casse rien : le script l'écrit comme « ignoré » et continue avec les autres.</p>
 
 <h2>4. Le script</h2>
 <p>Enregistre ceci dans <code>nettoie_reactions.py</code>. Par défaut, il <b>simule</b> : il liste ce qu'il retirerait sans rien supprimer.</p>
-<pre>import os, sys, discord
+<pre class="deborde">import os, sys, discord
 
 CHANNEL_ID = 111111111111111111          # ton identifiant de salon
 MESSAGE_IDS = [222222222222222222,       # un ou plusieurs identifiants de message,
@@ -265,6 +243,7 @@ python nettoie_reactions.py</pre>
 <tr><td>« Message introuvable dans ce salon »</td><td>le message est dans un autre salon : vérifie l'identifiant du salon</td></tr>
 <tr><td><code>python</code> inconnu</td><td>Python absent ou hors du PATH : réinstalle en cochant « Add to PATH »</td></tr>
 </tbody></table></div>
+<p class="fin"><a class="retour" href="/tech/">← Tech &amp; IA</a></p>
 </main>
 </body>
 </html>
