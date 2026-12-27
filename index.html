@@ -2246,5 +2246,21 @@ async function demarrer() {
 demarrer();
 })();
 </script>
+<script>
+/* La gare de Tech & IA se télécharge d'avance, page affichée et au calme : au clic, elle est déjà là. Rien sur téléphone, ni en économie de données. */
+(() => {
+  const c = navigator.connection || {}; if ((matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600) || c.saveData || /2g/.test(c.effectiveType || '')) return;
+  const calme = () => new Promise(r => (window.requestIdleCallback || (f => setTimeout(f, 200)))(r));      // un fichier à la fois, en priorité basse, et seulement quand la page n'a rien à faire
+  const prends = async u => { await calme(); await fetch(u, { priority: 'low' }).then(r => r.blob()).catch(() => {}); };
+  const avance = async () => {
+    try {
+      const A = await (await fetch('/tech/gare/avance.json')).json(), d = new Date(), m = d.getHours() * 60 + d.getMinutes(); let h = null; try { h = sessionStorage.getItem('ruelle.heure'); } catch (_) { /* mémoire refusée */ }
+      if (!A[h] || h === 'tout') h = m < 330 || m >= 1290 ? 'nuit' : m < 510 ? 'aube' : m < 1050 ? 'jour' : 'soir';
+      await prends('/tech/'); await prends('/tech/gare/' + h + '.webp'); for (const u of [...A.tout, ...A[h]]) await prends(u);
+    } catch (_) { /* la gare se chargera au clic */ }
+  };
+  const bientot = () => setTimeout(avance, 2500); if (document.readyState === 'complete') bientot(); else addEventListener('load', bientot);
+})();
+</script>
 </body>
 </html>
