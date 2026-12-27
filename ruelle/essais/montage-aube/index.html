@@ -9,6 +9,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15161c;font:500 15px/
 nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:96vw}
 button{font:inherit;color:#f2e9d8;background:rgba(14,14,20,.82);border:1px solid rgba(242,233,216,.35);border-radius:6px;padding:9px 14px;cursor:pointer}
 button[aria-pressed=true]{background:#e9b861;color:#17130b;border-color:#e9b861}
+button:disabled{opacity:.4;cursor:default}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 ol{position:fixed;left:12px;top:12px;margin:0;padding:10px 14px 10px 36px;font-size:14px;background:rgba(14,14,20,.9);border-radius:8px;max-width:390px;max-height:calc(100vh - 130px);overflow:auto;box-sizing:border-box}
 li{margin:3px 0} body:not(.reperes) ol, body:not(.reperes) #plan b{display:none}
@@ -17,15 +18,17 @@ li{margin:3px 0} body:not(.reperes) ol, body:not(.reperes) #plan b{display:none}
 <ol id="legende"></ol>
 <nav aria-label="Vues"></nav>
 <script>
-const VUES = { nouvelle: ['Aube', 'nouvelle.png'], soir: ['Soir (aperçu)', 'soir.png'], nuit: ['Nuit (aperçu)', 'nuit.png'], pointe: ['Nuit, lune derrière la pointe', 'nuit-pointe.png'], sanslampes: ['Nuit sans les lampes ajoutées', 'nuit-sans-lampes.png'], montagneb: ['Aube, autre montagne', 'montagne-b.png'], precedente: ['Premier essai', 'precedente.png'], ancienne: ['Ancienne aube', 'ancienne.png'] }, REP = ['nouvelle', 'montagneb']
-const POINTS = [[212,62,'Grosse branche née du tronc, même écorce, feuillage à la base et au milieu'],[318,72,'Viaduc courbe, à la hauteur du pont métallique'],[310,121,'Passage de l’escalier dans la balustrade'],[425,78,'Pierres cassées de la couleur du mur'],[608,45,'Montagne qui part de la forêt'],[260,216,'Feux follets : deux bocaux pendus, lueur douce'],[309,236,'Voyageuse devant le tableau des horaires'],[508,248,'Fin du quai : pierre d’angle et talus d’herbe'],[520,232,'Poste sur poteaux de bois, écarté des rails'],[588,214,'Rail qui se perd sous les arbres'],[78,254,'Butoir de fin de voie'],[32,262,'Vagabond adossé, longue cape']]
+const VUES = { nouvelle: ['Aube', 'nouvelle.png'], jour: ['Jour (aperçu)', 'jour.png'], soir: ['Soir (aperçu)', 'soir.png'], nuit: ['Nuit (aperçu)', 'nuit.png'], montagneb: ['Aube, autre montagne', 'montagne-b.png'], precedente: ['Aube d’avant', 'precedente.png'], ancienne: ['Ancienne aube', 'ancienne.png'] }, REP = ['nouvelle', 'montagneb'], SANS = ['nouvelle', 'jour', 'soir', 'nuit']
+const POINTS = [[546, 54, "Soleil derrière l’épaule de la montagne"], [420, 115, "Rayon rasant, de la ruine jusqu’au pied de l’arbre"], [318, 88, "Pont de pierre refait : sept arches fines, bombé au milieu"], [580, 120, "Pont de fer redessiné, sans pointillés"], [34, 250, "Vagabond de dos, l’épaule contre le poteau"], [215, 236, "Voyageuse assise sur sa valise, sur le quai"], [178, 228, "Troisième lanterne, sur la caisse"], [350, 208, "Échoppe mieux éclairée"], [105, 262, "Chariot retiré, la lanterne de pierre se lit"], [592, 225, "Rails qui se perdent dans l’herbe"]]
 const plan = document.getElementById('plan'), nav = document.querySelector('nav'), im = new Image(); plan.append(im)
 POINTS.forEach(([x, y, t], i) => { const b = document.createElement('b'), li = document.createElement('li'); b.textContent = i + 1; li.textContent = t; plan.append(b); document.getElementById('legende').append(li) })
 let vue = new URLSearchParams(location.search).get('vue'); if (!VUES[vue]) vue = 'nouvelle'
 for (const k in VUES) { new Image().src = VUES[k][1]; const b = document.createElement('button'); b.textContent = VUES[k][0]; b.dataset.k = k; b.onclick = () => { vue = k; montre() }; nav.append(b) }
+let sans = false; for (const k of SANS) new Image().src = VUES[k][1].replace('.png', '-sans-train.png')
+const tr = document.createElement('button'); tr.textContent = 'Sans train'; tr.onclick = () => { sans = !sans; montre() }; nav.append(tr)
 const r = document.createElement('button'); r.textContent = 'Repères'; r.onclick = () => { document.body.classList.toggle('reperes'); montre() }; nav.append(r)
 function montre() {
-  im.src = VUES[vue][1]; im.alt = VUES[vue][0]; if (!REP.includes(vue)) document.body.classList.remove('reperes')
+  tr.disabled = !SANS.includes(vue); tr.setAttribute('aria-pressed', sans && !tr.disabled); im.src = sans && !tr.disabled ? VUES[vue][1].replace('.png', '-sans-train.png') : VUES[vue][1]; im.alt = VUES[vue][0]; if (!REP.includes(vue)) document.body.classList.remove('reperes')
   nav.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === vue)); r.setAttribute('aria-pressed', document.body.classList.contains('reperes')); r.disabled = !REP.includes(vue)
   cadre()
 }
