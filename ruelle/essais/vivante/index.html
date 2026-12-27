@@ -2328,8 +2328,8 @@ function auRepos() { const a = document.activeElement; survole = focal = null; i
 // ------------------------------------------------------------------ la visite guidée, les plaques et la sortie
 /* À la première visite, les quatre lieux s'allument l'un après l'autre, comme sous la souris, avec leur nom sur une plaque ; puis la sortie. Le reste de la scène baisse un peu.
    Un survol, un clic ou une touche l'arrête. Le bouton « lieux » la rejoue. Au survol, la même plaque dit le nom. Animations réduites : les cinq plaques ensemble, sans mouvement. */
-const PLACES9 = { tutos: [62, 64], veille: [299, 193], chantiers: [433, 171], methode: [545, 172] }, PLAQUES9 = {}, VISITE9 = { en: false, minuteurs: [] };
-const PANNEAU9 = {"zone": [35, 159, 74, 172], "vif": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4TJQAAAAvJgADED+goJGkNvkKen9QgQsUQ5LERpfg6l45aRzGKWobyQ3uu/ddBkfi5j8A4N37/yNmdw8SqiguAY5q21abVx6Hro6CAVSA45zCtVD/6/+fREJE/ycgpv2P30T/9uhb9B7/SrArhCpXUJEIy0YyMjipKlwllWWqjLANkhIyxqosZGQqMqPXsZ1gEXG8Hq7DlzEx"};
+const PLACES9 = { tutos: [62, 64], veille: [299, 193], chantiers: [433, 171], methode: [545, 172], sortie: [71, 173] }, PLAQUES9 = {}, VISITE9 = { en: false, minuteurs: [] };
+const PANNEAU9 = {"zone": [35, 159, 74, 172], "vif": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4TJQAAAAvJgADED+goJGkNvkKen9QgQsUQ5LERpfg6l45aRzGKWobyQ3uu/ddBkfi5j8A4N37/yNmdw8SqiguAY5q21abVx6Hro6CAVSA45zCtVD/6/+fREJE/ycgpv2P30T/9uhb9B7/SrArhCpXUJEIy0YyMjipKlwllWWqjLANkhIyxqosZGQqMqPXsZ1gEXG8Hq7DlzEx"}, GALERIE9 = ["X.......X........XXX....X...X.....XXXXX.XXXX...XXX..XXXXX", "X.......X.......X...X...X...X.....X.....X...X...X...X....", "X......X.X......X......X.X..X.....X.....X...X...X...X....", "X......X.X......X......X.X..X.....X.....X...X...X...X....", "X......X.X......X.XXX..X.X..X.....XXXX..XXXX....X...XXXX.", "X.....X...X.....X...X.X...X.X.....X.....X..X....X...X....", "X.....XXXXX.....X...X.XXXXX.X.....X.....X...X...X...X....", "X.....X...X.....X...X.X...X.X.....X.....X...X...X...X....", "XXXXX.X...X......XXX..X...X.XXXXX.XXXXX.X...X..XXX..XXXXX"];
 function plaque9(id, g, couleur, bord) {
   const l = g[0].length, h = g.length, c = canevas(l + 10, h + 8), x = c.getContext('2d'), [cx, y] = PLACES9[id];
   x.fillStyle = bord; x.fillRect(1, 0, l + 8, h + 8); x.fillRect(0, 1, l + 10, h + 6); x.fillStyle = '#14120f'; x.fillRect(1, 1, l + 8, h + 6);
@@ -2360,7 +2360,7 @@ function poseVisite9() {
   const a = document.createElement('a'); a.id = 'sortie9'; a.href = '/#galerie'; a.setAttribute('aria-label', 'Sortie : retour à la galerie'); a.draggable = false;
   Object.assign(a.style, { left: pc(x0 / L), top: pc(y0 / H), width: pc((x1 - x0) / L), height: pc((y1 - y0) / H) });
   const vif = VISITE9.vif = new Image(); vif.alt = ''; vif.src = PANNEAU9.vif; a.append(vif); nav.insertBefore(a, VISITE9.voile.nextSibling);
-  for (const l of LIEUX) nav.append(plaque9(l.id, SIGNES[l.nom.toUpperCase()], l.couleur, l.couleur));
+  for (const l of LIEUX) nav.append(plaque9(l.id, SIGNES[l.nom.toUpperCase()], l.couleur, l.couleur)); nav.append(plaque9('sortie', GALERIE9, '#e9dfc6', '#8f8671'));
   const vu = () => { finVisite9(); choisitLieu(null); montre9('sortie'); }, plus = () => { if (!VISITE9.en && !a.matches(':hover, :focus-visible')) montre9(vise ? vise.id : null); };
   a.addEventListener('pointerenter', vu); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) vu(); }); a.addEventListener('pointerleave', plus); a.addEventListener('blur', plus);
   a.addEventListener('click', e => { if (C.glisse) { e.preventDefault(); C.glisse = false; return; } if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || calme.matches) return; e.preventDefault(); if (cadre.classList.contains('part')) return; cadre.style.transitionDuration = LX.clic_ms + 'ms'; cadre.classList.add('part'); setTimeout(() => location.assign(a.href), LX.clic_ms); });
