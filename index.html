@@ -2255,7 +2255,7 @@ demarrer();
   const avance = async () => {
     try {
       const A = await (await fetch('/tech/gare/avance.json')).json(), d = new Date(), m = d.getHours() * 60 + d.getMinutes(); let h = null; try { h = sessionStorage.getItem('ruelle.heure'); } catch (_) { /* mémoire refusée */ }
-      if (!A[h] || h === 'tout') h = m < 330 || m >= 1290 ? 'nuit' : m < 510 ? 'aube' : m < 1050 ? 'jour' : 'soir';
+      if (!(h in A.debuts)) { h = 'nuit'; for (const [k, v] of Object.entries(A.debuts)) if (m >= v) h = k; }
       await prends('/tech/'); await prends('/tech/gare/' + h + '.webp'); for (const u of [...A.tout, ...A[h]]) await prends(u);
     } catch (_) { /* la gare se chargera au clic */ }
   };
