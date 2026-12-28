@@ -4,6 +4,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style id="fondu9" media="not all">@view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }</style>
+<script>
+  /* Vers la gare de Tech & IA et retour : un fondu, pas une coupure. Allumé pour ces deux trajets seulement. */
+  { const f = document.getElementById('fondu9'), n = window.navigation && navigation.activation, vif = !matchMedia('(prefers-reduced-motion: reduce)').matches; if (vif && n && n.from && /\/tech\/([?#]|$)/.test(n.from.url || '')) f.media = 'all';
+    addEventListener('pagereveal', e => { if (e.viewTransition) e.viewTransition.finished.catch(() => {}).finally(() => { f.media = 'not all'; }); else f.media = 'not all'; }); window.fondu9 = () => { if (vif) f.media = 'all'; };
+    addEventListener('pageswap', e => { const v = e.viewTransition; if (v) for (const q of [v.ready, v.finished, v.updateCallbackDone]) q.catch(() => {}); }); }
+</script>
 <title>Small Humans</title>
 <link rel="icon" href="/favicon.ico?v=11" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=11" type="image/svg+xml">
@@ -1144,7 +1151,7 @@ function construireGalerie(D) {
     if (p.ouvert) {   // salle ouverte : toute la carte est le lien, plus de bouton « Entrer » (décision du 24 oct)
       li.classList.add('ouvert'); li.tabIndex = 0; li.setAttribute('role', 'link'); li.setAttribute('aria-label', `Entrer : ${p.nom}`);
       bt.remove();
-      const va = () => { if (p.lien) location.href = p.lien; else location.hash = p.id; };
+      const va = () => { if (p.lien) { if (/tech\/?$/.test(p.lien)) fondu9(); location.href = p.lien; } else location.hash = p.id; };
       const entrer = () => { if (REDUIT) { va(); return; } li.classList.add('onde'); setTimeout(va, 450); };   // le clic joue l'onde, puis on entre
       li.addEventListener('click', entrer);
       li.addEventListener('keydown', e => { if (e.key === 'Enter') entrer(); });
