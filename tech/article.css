@@ -151,3 +151,8 @@ main svg{display:block;width:100%;max-width:440px;height:auto;margin:1.6em auto}
 [data-sujet] #visio{background:var(--fond)}[data-sujet] #vnote{font-size:14px}
 [data-sujet] .fin{max-width:112rem;margin:0 auto;padding:12px var(--marge) 48px}
 @media (min-width:1001px){[data-sujet] aside{top:16px}}
+
+/* de la gare à l'article et retour : un fondu, plus une coupure (sans effet sur un navigateur qui ne connaît pas, ni si les animations sont réduites) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

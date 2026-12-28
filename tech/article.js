@@ -23,6 +23,10 @@
   clair.addEventListener('change', accorder);                                // sans choix gardé, on suit l'appareil
   addEventListener('storage', e => { if (e.key === CLE || e.key === null) accorder(); });
 
+  /* venu de la scène de la gare ? sinon, pas de fondu : la page où l'on retourne (la liste du téléphone) ne le connaît pas */
+  let deLaGare = false; try { const d = new URL(document.referrer); deLaGare = d.origin === location.origin && d.pathname === '/tech/'; } catch { /* arrivé directement */ }
+  if (!deLaGare) document.head.append(Object.assign(document.createElement('style'), { textContent: '@view-transition { navigation: none; }' }));
+
   /* « ruelle.lieu » = {id, nom}, écrit par la gare au clic ; absent ou illisible : retour à la liste */
   function retours() {
     let lieu = null;
@@ -31,6 +35,11 @@
     document.querySelectorAll('a.retour').forEach(a => {
       a.textContent = '← ' + (vrai ? lieu.nom.trim() : 'Tech & IA');
       a.href = '/tech/' + (vrai ? '#' + encodeURIComponent(lieu.id) : '');
+      /* venu de la gare dans cet onglet : « ← Lieu » fait le même chemin que le retour du navigateur (l'heure choisie, la place dans la liste, un historique qui ne s'allonge pas) */
+      a.onclick = e => {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || history.length < 2) return;
+        if (deLaGare) { e.preventDefault(); history.back(); }
+      };
     });
   }
 
