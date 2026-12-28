@@ -1602,6 +1602,7 @@ function lHorloge(h, k) {
   const [cx, cy] = D.horloge, pp = AIGUILLES.petite[hMur], pg = AIGUILLES.grande[mMur];
   for (let i = 0; i < pg.length; i += 2) V.fillRect(cx + pg[i], cy + pg[i + 1], 1, 1);
   for (let i = 0; i < pp.length; i += 2) V.fillRect(cx + pp[i], cy + pp[i + 1], 1, 1);
+  reflet9(h, k);
 }
 
 const BRAS = GESTES.find(g => g.id === 'semaphore');
@@ -2361,7 +2362,7 @@ function auRepos() { const a = document.activeElement; survole = focal = null; i
 // ------------------------------------------------------------------ la visite guidée, les plaques et la sortie
 /* À la première visite, les quatre lieux s'allument l'un après l'autre, comme sous la souris ; leur nom claque sur l'afficheur à volets du mur, puis la sortie. Le reste de la scène baisse un peu, sauf l'afficheur.
    Un survol, un clic ou une touche l'arrête. ?eclat=1 la rejoue. Aux visites suivantes : l'appel, les quatre noms sans baisser la scène ; puis, à qui ne touche à rien, un rappel de temps en temps. Rien d'autre que l'afficheur ne dit les noms : aucune étiquette posée sur la scène. */
-const VISITE9 = { en: false, minuteurs: [], compris: false, rappel: 0, rang: 0 }, PANNEAU9 = {"zone": [35, 159, 74, 172], "vif": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4TJQAAAAvJgADED+goJGkNvkKen9QgQsUQ5LERpfg6l45aRzGKWobyQ3uu/ddBkfi5j8A4N37/yNmdw8SqiguAY5q21abVx6Hro6CAVSA45zCtVD/6/+fREJE/ycgpv2P30T/9uhb9B7/SrArhCpXUJEIy0YyMjipKlwllWWqjLANkhIyxqosZGQqMqPXsZ1gEXG8Hq7DlzEx"}, MUR9 = {"hp": [385, 142, 403, 155], "hp_vif": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4TIUAAAAvEQADEE+gqJEkNbh8zPA8RacmkiQ1eQxPEYYv6RU1kqQGl+EYnmfm5j8AwP+/qjj7MlN1NPdeqRZrLu89YBPbdpTHDgroXxcX7ChAQWa+hQhgLdN+vUnQENH/CcBfTSi7mOEZ8eT5xeT8PtdERNweWJF+hSet4KgAQwsMAJRdDApgKfETAA==", "hp_marche": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4TDYAAAAvEQADEBcgEEjy5xpnoPkXCyYDzf8KQiCQpLo/xAHtHRS1bcT0WSTlz3HcYBDR/wnAP01GOwQ=", "cadran": [439, 144, 458, 163], "cadran_vif": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4TGIAAAAvEoAEEB8w4vM/oEICMmWFLAlwMYKDyLbV5gQlfD2RwGghdiKBypUQM0ULeMsaIvo/B+ACaeZBvzAEZ9WEFzVW+9DW66TJ30n6tpdk/qWTJr99aOuFFzVWcFYN/cJAmnmACw=="};
+const VISITE9 = { en: false, minuteurs: [], compris: false, rappel: 0, rang: 0, touche: {} }, PANNEAU9 = {"zone": [35, 159, 74, 172], "vif": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4TJQAAAAvJgADED+goJGkNvkKen9QgQsUQ5LERpfg6l45aRzGKWobyQ3uu/ddBkfi5j8A4N37/yNmdw8SqiguAY5q21abVx6Hro6CAVSA45zCtVD/6/+fREJE/ycgpv2P30T/9uhb9B7/SrArhCpXUJEIy0YyMjipKlwllWWqjLANkhIyxqosZGQqMqPXsZ1gEXG8Hq7DlzEx"}, MUR9 = {"hp": [385, 142, 403, 155], "hp_vif": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4TIUAAAAvEQADEE+gqJEkNbh8zPA8RacmkiQ1eQxPEYYv6RU1kqQGl+EYnmfm5j8AwP+/qjj7MlN1NPdeqRZrLu89YBPbdpTHDgroXxcX7ChAQWa+hQhgLdN+vUnQENH/CcBfTSi7mOEZ8eT5xeT8PtdERNweWJF+hSet4KgAQwsMAJRdDApgKfETAA==", "hp_marche": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4TDYAAAAvEQADEBcgEEjy5xpnoPkXCyYDzf8KQiCQpLo/xAHtHRS1bcT0WSTlz3HcYBDR/wnAP01GOwQ=", "cadran": [439, 144, 458, 163], "cadran_vif": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4TGIAAAAvEoAEEB8w4vM/oEICMmWFLAlwMYKDyLbV5gQlfD2RwGghdiKBypUQM0ULeMsaIvo/B+ACaeZBvzAEZ9WEFzVW+9DW66TJ30n6tpdk/qWTJr99aOuFFzVWcFYN/cJAmnmACw==", "metal": [[389, 143], [390, 143], [387, 144], [388, 144], [391, 144], [387, 145], [391, 145], [392, 145], [386, 146], [391, 146], [392, 146], [393, 146], [394, 146], [386, 147], [391, 147], [392, 147], [393, 147], [394, 147], [395, 147], [396, 147], [397, 147], [398, 147], [399, 147], [386, 148], [391, 148], [392, 148], [397, 148], [398, 148], [399, 148], [386, 149], [391, 149], [397, 149], [386, 150], [391, 150], [387, 151], [391, 151], [387, 152], [388, 152], [391, 152], [389, 153], [390, 153]]};
 function montreSortie9(oui) {                          // la plaque s'éclaire, l'afficheur dit 'SORTIE'
   VISITE9.vif.classList.toggle('la', oui);
   ditMur9(SORTIE9, oui ? SORTIE9.fr : null);
@@ -2389,9 +2390,11 @@ function vaVoir9(zone) {
   if (calme.matches || !enMarche) { C.x = b; C.elan = null; bouge(0); } else C.elan = { a: C.x, b, tau: .2, u: 0 };
 }
 function joue9(lieux, pas, voile, sortie) {             // allume ces lieux l'un après l'autre, `pas` ms chacun ; l'habitant ne fait son geste que s'il reste de la place (trois mouvements francs au plus)
-  finVisite9(); clearTimeout(VISITE9.rappel); VISITE9.voile.classList.remove('doux'); VISITE9.en = true; const dans = (ms, f) => VISITE9.minuteurs.push(setTimeout(() => { if (VISITE9.en) f(); }, ms));
-  let t = 0; for (const l of lieux) { dans(t, () => { choisitLieu(l); vaVoir9(l.forme.zone); if (enMarche && francs(heure, instant).length > 2) ATTENDU.l = null; if (voile) voile9(l.forme.zone); }); t += pas; }
-  if (sortie) { dans(t, () => { vaVoir9(PANNEAU9.zone); montreSortie9(true); voile9(PANNEAU9.zone); }); t += pas; } dans(t, finVisite9);
+  finVisite9(); clearTimeout(VISITE9.rappel); VISITE9.voile.classList.remove('doux'); VISITE9.en = true;
+  const passes = lieux.map(l => () => { choisitLieu(l); vaVoir9(l.forme.zone); if (enMarche && francs(heure, instant).length > 2) ATTENDU.l = null; if (voile) voile9(l.forme.zone); });
+  if (sortie) passes.push(() => { vaVoir9(PANNEAU9.zone); montreSortie9(true); voile9(PANNEAU9.zone); });
+  /* L'un après l'autre, jamais à heures fixes : une machine qui cale une seconde retarde un nom, elle ne le saute pas. Le nom compte à partir de l'image où il est peint. */
+  const suite = () => { if (!VISITE9.en) return; const f = passes.shift(); if (!f) { finVisite9(); return; } f(); requestAnimationFrame(() => { if (VISITE9.en) VISITE9.minuteurs = [setTimeout(suite, pas)]; }); }; VISITE9.minuteurs = [setTimeout(suite, 0)];
 }
 const visite9 = () => joue9(LIEUX, 1300, true, true), appel9 = () => joue9(LIEUX, 1000, false, false);
 /* Le rappel : à qui regarde sans rien toucher, un lieu s'allume et dit son nom, de plus en plus rarement, une fois chacun. Dès qu'un lieu a été survolé ou ouvert, plus jamais : c'est compris. */
@@ -2430,7 +2433,7 @@ function posePieceDuMur(nav, id, zone, large, images, dit, clic) {
   const plus = () => { if (b.matches(':hover, :focus-visible')) return; b.classList.remove('la'); ditMur9(dit.x, null, 130); };
   b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') vu(); }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) vu(); });
   b.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') plus(); }); b.addEventListener('blur', plus);
-  b.addEventListener('click', () => { if (C.glisse) { C.glisse = false; return; } if (cadre.classList.contains('part')) return; clic(); vu(); clearTimeout(tient); tient = setTimeout(() => { if (!b.matches(':hover, :focus-visible') || matchMedia('(hover: none)').matches) { b.classList.remove('la'); ditMur9(dit.x, null, 0); } }, 2600); });
+  b.addEventListener('click', () => { if (C.glisse) { C.glisse = false; return; } if (cadre.classList.contains('part')) return; clic(); vu(); clearTimeout(tient); VISITE9.touche[id] = true; tient = setTimeout(() => { if (!b.matches(':hover, :focus-visible') || matchMedia('(hover: none)').matches) { b.classList.remove('la'); ditMur9(dit.x, null, 0); } }, 2600); });
   nav.append(b); return b;
 }
 function poseMur9(nav) {
@@ -2446,6 +2449,28 @@ function poseMur9(nav) {
 function tourne9() {
   if (TOUR9.depuis === null) return; const u = (performance.now() - TOUR9.depuis) / TOUR9.ms; if (u >= 1) { TOUR9.depuis = null; lisHeure(); return; }
   const d = new Date(), m = (d.getHours() % 12) * 60 + d.getMinutes() + 720 * (1 - (1 - u) ** 2.2); hMur = Math.floor(m / 60 + .5) % 12; mMur = Math.round(m % 60 / 5) % 12;
+}
+/* Le reflet : de loin en loin, la lumière glisse sur le verre de l'horloge, puis court sur le métal du haut-parleur. C'est tout ce qui dit qu'ils se touchent. Jamais pendant qu'un nom est affiché, ni la liste ouverte ;
+   celui dont on s'est servi ne brille plus. Peint px par px dans la scène, par-dessus les aiguilles : le verre est devant. */
+const REFLET9 = { premier_s: 7, tous_s: [26, 36], verre_ms: 850, apres_ms: 650, metal_ms: 600, ton: { aube: '255,222,200', jour: '255,252,232', soir: '255,214,150', nuit: '178,204,240' }, force: { aube: .62, jour: .62, soir: .6, nuit: .42 }, prochain: null, depuis: null };
+function reflet9(h, k) {
+  const N = REFLET9, ms = performance.now(); if (!CLIQUABLE || FIGE || calme.matches || h !== heure) return;
+  if (N.prochain === null) N.prochain = ms + N.premier_s * 1000;
+  if (N.depuis === null) {
+    if (ms < N.prochain) return; if (VISITE9.touche.horloge9 && VISITE9.touche.son9) return;
+    if (VISITE9.en || vise || ecrit || avant || LISTE.ouverte || document.hidden || TOUR9.depuis !== null) { N.prochain = ms + 2500; return; }
+    N.depuis = ms;
+  }
+  const t = ms - N.depuis; if (t > N.apres_ms + N.metal_ms || ecrit) { N.depuis = null; N.prochain = ms + 1000 * (N.tous_s[0] + Math.random() * (N.tous_s[1] - N.tous_s[0])); return; }
+  const met = (x, y, a) => { V.fillStyle = `rgba(${N.ton[h]},${(a * N.force[h]).toFixed(3)})`; V.fillRect(x, y, 1, 1); }; V.globalAlpha = k;
+  if (t < N.verre_ms && !VISITE9.touche.horloge9) {     // le verre : un trait en biais, un second plus fin derrière lui
+    const [cx, cy] = D.horloge, s = Math.round(-11 + 25 * doux(t / N.verre_ms));
+    for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) { if (x * x + y * y > 41) continue; const d = x + Math.round(y * .6) - s; if (d === 0 || d === -1) met(cx + x, cy + y, d ? .8 : 1); else if (d === -4) met(cx + x, cy + y, .45); }
+  }
+  const u = (t - N.apres_ms) / N.metal_ms; if (u >= 0 && u < 1 && !VISITE9.touche.son9) {      // le métal : l'éclat court de la lèvre vers le moteur
+    const x0 = MUR9.hp[0], s = Math.round(x0 - 3 + 22 * u); for (const [x, y] of MUR9.metal) { const d = x + Math.round((y - MUR9.hp[1]) * .4) - 2 - s; if (d === 0 || d === -1) met(x, y, d ? .55 : .9); }
+  }
+  V.globalAlpha = 1;
 }
 
 // ------------------------------------------------------------------ peintre WebGL
