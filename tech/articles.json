@@ -1,5 +1,27 @@
 [
   {
+    "titre": "Une gare en pixels, dessinée par des programmes : la genèse",
+    "date": "2026-12-29",
+    "sujets": [
+      "IA",
+      "Projets"
+    ],
+    "lieu": "chantiers",
+    "resume": "Du premier croquis refusé à la gare vivante : le film des étapes, les générateurs, les animations, et tout ce qui a raté, de mon côté comme de celui de Claude.",
+    "lien": "ruelle/genese/"
+  },
+  {
+    "titre": "Fabriquer une scène en pixels avec Claude",
+    "date": "2026-12-29",
+    "sujets": [
+      "IA",
+      "Projets"
+    ],
+    "lieu": "tutos",
+    "resume": "Le pas-à-pas pour une nouvelle scène, sans savoir dessiner ni coder, essayé sur une station-service de 1962, et la notice complète à donner au modèle.",
+    "lien": "ruelle/nouvelle-scene/"
+  },
+  {
     "titre": "La ruelle en pixel art, version par version",
     "date": "2026-12-10",
     "sujets": [
