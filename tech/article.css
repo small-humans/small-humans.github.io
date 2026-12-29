@@ -1,7 +1,9 @@
 /* Mise en page commune des articles de /tech/. Mode d'emploi :
    - <head> : le petit script qui pose data-ton, puis cette feuille, puis article.js (defer) ;
    - <body> : <nav class="barre"> avec le lien de retour (article.js y ajoute le bouton clair / sombre), <main>, et le même lien en bas dans <p class="fin"> ;
-   - un tableau ou un code trop large pour la colonne prend la classe « deborde » ; une page de schémas de 940 prend <main class="large"> ; une page ne garde de <style> que ce qui lui est propre, écrit avec les variables ci-dessous. */
+   - un tableau ou un code trop large pour la colonne prend la classe « deborde » ; une page de schémas de 940 prend <main class="large"> ; une page ne garde de <style> que ce qui lui est propre, écrit avec les variables ci-dessous ;
+   - <html data-lieu="tutos"> (ou veille, chantiers, methode) donne la couleur des repères et la bande de la gare en tête ; data-tete="film" : l'article ouvre déjà sur une image, pas de bande ;
+   - le sommaire, la flèche « remonter en haut », les minutes de lecture et les deux articles suivants sont posés par article.js à partir des <h2>. */
 @font-face{font-family:Raleway;src:url(/cinema/Raleway.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 /* ---- Les deux tons : sept variables ---- */
@@ -12,25 +14,91 @@
 html[data-ton="clair"]{color-scheme:light;
   --fond:#f6f1e6;--carte:#fcf9f1;--filet:#d8cdb8;--encre:#262a35;--encre-douce:#5d5a55;--lien:#1d57b0;--code:#ebe4d4;
   --ok:#22693f;--ko:#a63826;--att:#7a5400;--nv:#6b3fb0}
+/* la couleur du lieu : des repères seulement (anneau de la flèche, trait des chapitres, section en cours), jamais un lien ; plus foncée sur la page claire pour rester visible */
+:root{--lieu:var(--lien);--barre:56px;--bande:0px}
+[data-lieu="tutos"]{--lieu:#e9b861;--x:.065}[data-lieu="veille"]{--lieu:#6fd6b8;--x:.415}[data-lieu="chantiers"]{--lieu:#d9663a;--x:.66}[data-lieu="methode"]{--lieu:#6fa8ff;--x:.805}
+[data-ton="clair"][data-lieu="tutos"],[data-ton="clair"] [data-lieu="tutos"]{--lieu:#94650b}[data-ton="clair"][data-lieu="veille"],[data-ton="clair"] [data-lieu="veille"]{--lieu:#1f7a63}[data-ton="clair"][data-lieu="chantiers"],[data-ton="clair"] [data-lieu="chantiers"]{--lieu:#b54e22}[data-ton="clair"][data-lieu="methode"],[data-ton="clair"] [data-lieu="methode"]{--lieu:#1d57b0}
 /* noms employés par cheminement.css, ramenés aux sept */
 html[data-ton]{--trait:var(--filet);--texte:var(--encre);--doux:var(--encre-douce)}
 
 /* ---- Base ---- */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{--marge:clamp(18px,2.4vw,32px);margin:0;background:var(--fond);color:var(--encre);font:430 17px/1.6 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums}
+body{--marge:clamp(18px,2.4vw,32px);position:relative;overflow-x:clip;margin:0;background:var(--fond);color:var(--encre);font:430 17px/1.6 Raleway,system-ui,sans-serif;font-variant-numeric:lining-nums}
 a{color:var(--lien);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--lien);outline-offset:3px;border-radius:4px}
 b,strong{font-weight:650}
 
-/* ---- Barre du haut : retour à gauche, ton à droite, à la même place sur toutes les pages ---- */
-.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px var(--marge)}
+/* ---- Barre du haut : retour à gauche, section en cours, sommaire et ton à droite. Elle reste en haut ; sur téléphone elle s'efface quand on descend ---- */
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px var(--marge)}   /* page sans texte (la ruelle version par version) : la barre simple */
+body:has(main) .barre{gap:10px;min-height:var(--barre);padding-block:6px;position:sticky;top:0;z-index:20;background:var(--fond);border-bottom:1px solid transparent;transition:border-color .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.lit body .barre{border-color:var(--filet)}
+@media (max-width:760px){.descend body:has(main) .barre:not(:focus-within){transform:translateY(-101%)}}
+.ici{position:absolute;left:50%;transform:translateX(-50%);max-width:min(calc(100vw - 580px),640px);overflow:hidden;color:var(--encre-douce);font-size:15px;text-align:center;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .15s}
+.lit .ici{opacity:1}
+@media (max-width:900px){.ici{visibility:hidden}}
+
+/* ---- La bande de la gare : cadrée sur la boutique de l'article, qui reste seule éclairée (comme au survol dans la gare), fondue dans la page ---- */
+/* un article qui ouvre sur un film : le titre prend la largeur des images, le film tient dessous sans défiler */
+@media (min-width:960px){[data-tete="film"] main{padding-top:20px}[data-tete="film"] main>:is(h1,h1 + .date){width:920px;max-width:none;margin-left:calc(50% - 460px)}}
+@media (min-width:960px) and (max-height:760px){[data-tete="film"] main>h1{font-size:1.85rem}[data-tete="film"] main{--titre:310px}}
+html[data-lieu]:not([data-tete]){--bande:clamp(200px,17vw,300px)}
+html[data-lieu]:not([data-tete]) body::before{content:"";position:absolute;inset:var(--barre) 0 auto;height:var(--bande);--l:max(100vw,2560px);--g:clamp(100vw - var(--l),50vw - var(--x)*var(--l),0px);--p:calc(var(--g) + var(--x)*var(--l));--nuit:color-mix(in srgb,var(--fond) 62%,transparent);
+  background:linear-gradient(90deg,var(--nuit) calc(var(--p) - var(--l)*.12),transparent calc(var(--p) - var(--l)*.05),transparent calc(var(--p) + var(--l)*.05),var(--nuit) calc(var(--p) + var(--l)*.12)),var(--scene) var(--g) 55%/var(--l) auto no-repeat;
+  -webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}
+html[data-lieu]:not([data-tete]) .barre{margin-bottom:calc(var(--bande) - 28px)}
+@media (max-width:760px){html[data-lieu]:not([data-tete]) body::before{--l:1280px}}
+html{--scene:url(/tech/decor/bas-nuit.webp)}html[data-ton="clair"]{--scene:url(/tech/decor/bas-jour.webp)}
+html[data-lieu="tutos"]{--scene:url(/tech/decor/haut-nuit.webp)}html[data-ton="clair"][data-lieu="tutos"]{--scene:url(/tech/decor/haut-jour.webp)}
+
 .retour{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+body:has(main) .barre .retour{margin-right:auto}body:not(:has(main)) .ton{margin-left:auto}
 .retour:hover{text-decoration:underline}
-.ton{flex:none;display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;margin-left:auto;padding:0 14px;font:inherit;font-size:15px;color:var(--encre);background:none;border:1px solid var(--filet);border-radius:999px;cursor:pointer}
-.ton:hover{border-color:var(--lien)}
-.ton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ton,.som{flex:none;display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;font:inherit;font-size:15px;color:var(--encre);background:none;border:1px solid var(--filet);border-radius:999px;cursor:pointer}
+.ton:hover,.som:hover{border-color:var(--lien)}
+.ton svg,.som svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){body:has(main) :is(.ton,.som){padding:0 12px}body:has(main) .ton span{display:none}}
+
+/* ---- Sommaire : dans la marge quand elle est assez large, sinon derrière son bouton ---- */
+.marge{position:fixed;z-index:5;top:96px;left:max(24px,calc(50vw - 714px));width:208px;max-height:calc(100vh - 120px);overflow-y:auto;scrollbar-width:none;font-size:14px;line-height:1.35;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.marge.reste{-webkit-mask:linear-gradient(#000 calc(100% - 44px),transparent);mask:linear-gradient(#000 calc(100% - 44px),transparent)}
+.rail .marge{visibility:visible;opacity:1}.rail .som{visibility:hidden}
+.plan{margin:0;padding:0;list-style:none}
+.plan a{display:block;padding:6px 0 6px 14px;border-left:1px solid var(--filet);color:var(--encre-douce);text-decoration:none}
+.plan a:hover{color:var(--encre)}
+.plan a[aria-current]{color:var(--encre);border-left-color:var(--lieu);box-shadow:inset 1px 0 var(--lieu);font-weight:600}
+.plan .sous a{padding-left:26px;font-size:.93em}
+.marge .sous:not(.ouvert){display:none}
+.feuille{width:min(420px,100vw);max-width:none;max-height:min(70vh,640px);margin:calc(var(--barre) + 6px) var(--marge,20px) auto auto;padding:8px 20px 20px;overflow-y:auto;overscroll-behavior:contain;color:var(--encre);background:var(--carte);border:1px solid var(--filet);border-radius:12px;font-size:16px}
+.feuille::backdrop{background:rgb(0 0 0/.4)}
+.feuille header{position:sticky;top:-8px;display:flex;align-items:center;justify-content:space-between;margin:0 -20px;padding:8px 8px 4px 20px;background:var(--carte);font-weight:600}
+.feuille header button{width:44px;height:44px;border:0;background:none;color:inherit;font:20px/1 system-ui,sans-serif;cursor:pointer}
+.feuille .plan a{display:flex;align-items:center;min-height:44px}
+@media (max-width:760px){.feuille{width:100vw;margin:auto 0 0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:no-preference){.feuille[open]{animation:monte .18s cubic-bezier(.22,1,.36,1)}@keyframes monte{from{opacity:0;transform:translateY(12px)}}}
+
+/* ---- Flèche « remonter en haut » : l'anneau autour montre où l'on en est ---- */
+.haut-page{position:fixed;z-index:15;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--carte);color:var(--encre);cursor:pointer;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.loin .haut-page{visibility:visible;opacity:1}
+/* petit écran : elle s'efface pendant qu'on descend et revient dès qu'on remonte, ou en fin de page ; sur tablette, dès qu'on s'arrête (au téléphone elle couvrirait la fin des lignes) */
+@media (max-width:1100px){.haut-page{right:max(12px,env(safe-area-inset-right))}.descend:not(.bout) .haut-page:not(:focus-visible){visibility:hidden;opacity:0}}
+@media (min-width:761px) and (max-width:1100px){.descend.pose .haut-page{visibility:visible!important;opacity:1!important}}
+.haut-page:active{transform:scale(.97)}
+.haut-page svg{display:block;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.haut-page .rond{stroke:var(--filet);stroke-width:1}
+.haut-page .part{stroke:var(--lieu);stroke-width:2;transform:rotate(-90deg);transform-origin:center}
+.haut-page:hover .fl{stroke-width:2.4}
+
+/* ---- À lire ensuite ---- */
+.suite{max-width:none;margin:5em 0 0}
+.suite h2{margin:0 0 .6em}
+.suite a{display:block;padding:16px 0;border-top:1px solid var(--filet);color:inherit;text-decoration:none}
+.suite b{display:block;margin:2px 0 4px;font-size:1.1rem;line-height:1.35}
+.suite a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.suite small,.suite span{display:block;color:var(--encre-douce);font-size:15px;line-height:1.5}
+.suite small::before,.date .lieu::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--lieu)}
+[data-sujet] .suite{max-width:112rem;margin:3em auto 0;padding-inline:var(--marge)}
 
 /* ---- Colonne ---- */
 main{max-width:calc(58ch + 2*var(--marge));margin:0 auto;padding:clamp(8px,3vw,40px) var(--marge) 72px;overflow-wrap:break-word}
@@ -39,9 +107,11 @@ main p,main li,main dd{max-width:54ch}                                /* mesuré
 main p{margin:0 0 1.1em}
 main p,main li{text-wrap:pretty}
 h1,h2,h3{font-family:Raleway,system-ui,sans-serif;text-wrap:balance}
-h1{font-size:clamp(1.75rem,1.3rem + 1.9vw,2.15rem);font-weight:600;line-height:1.18;letter-spacing:-.01em;margin:0 0 .4em}
-h2{font-size:1.35rem;font-weight:600;line-height:1.3;margin:2.6em 0 .8em;padding-top:1.2em;border-top:1px solid var(--filet)}
-h3{font-size:1.1rem;font-weight:600;line-height:1.35;margin:2em 0 .5em}
+h1{font-size:clamp(1.9rem,1.25rem + 2.4vw,2.9rem);font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em}
+h2,h3{scroll-margin-top:calc(var(--barre) + 20px)}
+h2{font-size:clamp(1.45rem,1.25rem + .8vw,1.8rem);font-weight:600;line-height:1.25;letter-spacing:-.005em;margin:2.8em 0 .7em}
+main h2::before{content:"";display:block;width:28px;height:2px;margin-bottom:16px;background:var(--lieu)}
+h3{font-size:clamp(1.2rem,1.1rem + .4vw,1.3rem);font-weight:600;line-height:1.35;margin:2em 0 .5em}
 .date{color:var(--encre-douce);font-size:15px;margin:0 0 1.8em}
 .lead{font-size:1.2rem;line-height:1.5;margin:0 0 1.8em}
 .cap,.k,.note,.lire,.aide{color:var(--encre-douce);font-size:15px;line-height:1.55}
@@ -50,7 +120,7 @@ main ul,main ol{margin:0 0 1.2em;padding-left:1.3em}
 main li{margin:.45em 0}
 main li::marker{color:var(--encre-douce);font-variant-numeric:lining-nums}
 main img{max-width:100%;height:auto}
-main .fin{margin:4em 0 0;padding-top:1em;max-width:none;border-top:1px solid var(--filet)}
+main .fin{margin:3em 0 0;padding-top:1em;max-width:none;border-top:1px solid var(--filet)}
 
 /* ---- Encadrés ---- */
 .card,.warn,main details{background:var(--carte);border:1px solid var(--filet);border-radius:10px;margin:1.2em 0}
@@ -91,8 +161,11 @@ main pre{margin:1.2em 0;padding:14px 16px;border:1px solid var(--filet);border-r
 pre.w{white-space:pre-wrap;overflow-wrap:anywhere}
 pre code{padding:0;background:none;font-size:inherit}
 
+/* il reste quelque chose à droite : le bord s'estompe (classe posée par article.js) */
+:is(.tw,.sch,.planche,main pre).reste{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+
 /* tableau ou code plus large que la colonne : il en sort des deux côtés sur grand écran */
-@media (min-width:960px){main:not(.large)>.deborde{width:860px;margin-left:calc(50% - 430px)}}
+@media (min-width:960px){main:not(.large)>.deborde{width:920px;margin-left:calc(50% - 460px)}}
 
 /* ---- Schémas : traits et textes reliés aux tons. Une boîte importante prend la classe « fort » ---- */
 main svg{display:block;width:100%;max-width:440px;height:auto;margin:1.6em auto}
@@ -121,7 +194,7 @@ main svg{display:block;width:100%;max-width:440px;height:auto;margin:1.6em auto}
 [data-sujet] .mise{padding-inline:var(--marge)}
 [data-sujet] header.haut p{margin:0 0 .9em}
 [data-sujet] main{max-width:none;margin:0;padding:0}
-[data-sujet] h2{margin:2.2em 0 .6em;padding:0;border:0}
+[data-sujet] h2{margin:2.2em 0 .6em;font-size:1.35rem}[data-sujet] .suite h2{margin-top:0}
 [data-sujet] aside h2{margin:4px 4px .8em;font-size:1.1rem}
 [data-sujet] :is(.intro,.lec,.bloc){max-width:54ch}
 [data-sujet] .lg{font-size:15px}
@@ -150,9 +223,11 @@ main svg{display:block;width:100%;max-width:440px;height:auto;margin:1.6em auto}
 [data-sujet] main details{background:none;margin:.8em 0}
 [data-sujet] #visio{background:var(--fond)}[data-sujet] #vnote{font-size:14px}
 [data-sujet] .fin{max-width:112rem;margin:0 auto;padding:12px var(--marge) 48px}
-@media (min-width:1001px){[data-sujet] aside{top:16px}}
+@media (min-width:1001px){[data-sujet] aside{top:calc(var(--barre) + 16px);max-height:calc(100vh - var(--barre) - 32px)}}
+[data-sujet] .fiche{scroll-margin-top:calc(var(--barre) + 16px)}
 
 /* de la gare à l'article et retour : un fondu, plus une coupure (sans effet sur un navigateur qui ne connaît pas, ni si les animations sont réduites) */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media print{.barre,.marge,.haut-page,.suite{display:none}}

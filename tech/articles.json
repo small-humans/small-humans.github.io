@@ -29,7 +29,8 @@
       "Projets"
     ],
     "resume": "Les rendus d'une soirée de reconstruction de la scène dans mon compositeur de pixel, avec Claude : chaque étape en plat et au soir, jusqu'à la v9 de référence.",
-    "lien": "ruelle/versions/"
+    "lien": "ruelle/versions/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Retirer en masse les réactions des anciens membres d'un Discord",
@@ -39,7 +40,8 @@
       "Projets"
     ],
     "resume": "Un petit bot jetable et un script en simulation d'abord : créer le bot, ses droits minimaux, les identifiants, le script complet et les pièges.",
-    "lien": "nettoyer-reactions-discord/"
+    "lien": "nettoyer-reactions-discord/",
+    "lieu": "tutos"
   },
   {
     "titre": "Ma méthode de travail avec Claude",
@@ -49,7 +51,8 @@
       "Projets"
     ],
     "resume": "Le cycle d'un écran (brief chiffré, un parti pris, jugement sur téléphone), les mécanismes plutôt que les règles, et le socle commun, alimenté des deux côtés, qui s'améliore en boucle sans laisser passer de données.",
-    "lien": "methode-de-travail/"
+    "lien": "methode-de-travail/",
+    "lieu": "methode"
   },
   {
     "titre": "Animations 3D : la méthode derrière les rendus",
@@ -59,7 +62,8 @@
       "Projets"
     ],
     "resume": "Comment on a travaillé : ce qui a marché, ce qui a raté (7 retours sur un décor), et la méthode v3 pour le prochain projet, en schémas.",
-    "lien": "animations-3d/methode/"
+    "lien": "animations-3d/methode/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Animation 3D n°3 : la porte de pierre style Tunic",
@@ -69,7 +73,8 @@
       "Projets"
     ],
     "resume": "Une porte qui s'ouvre au scroll, puis la recherche d'un décor crédible : version par version, rendus en direct.",
-    "lien": "animations-3d/porte/"
+    "lien": "animations-3d/porte/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Animation 3D n°2 : le phare dans la tempête",
@@ -79,7 +84,8 @@
       "Projets"
     ],
     "resume": "Un phare, une grosse vague, construits couche par couche puis abandonnés : chaque étape se revoit en direct.",
-    "lien": "animations-3d/phare/"
+    "lien": "animations-3d/phare/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Animation 3D n°1 : le prototype Tunic (île et renard)",
@@ -89,7 +95,8 @@
       "Projets"
     ],
     "resume": "Le point de départ : un premier essai three.js style Tunic, à revoir en direct.",
-    "lien": "animations-3d/tunic/"
+    "lien": "animations-3d/tunic/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Comment ce site a été fait",
@@ -99,7 +106,8 @@
       "Projets"
     ],
     "resume": "Fiche technique : architecture, pipelines musique et cinéma, prompt complet de l'intro, pièges, checklist.",
-    "lien": "creation-du-site/"
+    "lien": "creation-du-site/",
+    "lieu": "chantiers"
   },
   {
     "titre": "Classer ma musique avec le BPM",
@@ -109,6 +117,7 @@
       "IA"
     ],
     "resume": "Trouver le tempo de chaque morceau pour faire des playlists « full chill » et « full énergique ».",
-    "lien": "bpm/"
+    "lien": "bpm/",
+    "lieu": "chantiers"
   }
 ]
