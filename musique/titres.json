@@ -28621,5 +28621,17 @@
 "source": "ajout",
 "artiste_fiable": false,
 "mix": false
+},
+{
+"youtube": "G6vEb_uH6x0",
+"titre": "ARTE Concert's Piano Day",
+"artiste": "Chloé Antoniotti",
+"genre": "ambient",
+"tags": [
+"ambient"
+],
+"source": "ajout",
+"artiste_fiable": true,
+"mix": false
 }
 ]
